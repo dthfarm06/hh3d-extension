@@ -1,20 +1,82 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <title>HH3D Helper</title>
-  <link rel="stylesheet" href="styles/popup.css" />
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap" rel="stylesheet">
-</head>
-<body>
-  <div class="popup-container">
-    <h1>HH3D Helper</h1>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <button id="te-le-button">TẾ LỄ</button>
-    <button id="diem-danh-button" style="margin-top:8px;">ĐIỂM DANH</button>
+  <!-- Load CSS build sẵn -->
+  <link rel="stylesheet" href="styles/popup.css" />
+</head>
+
+<body class="hh3d-body">
+  <div class="popup-container">
+    <h1 class="popup-title">HH3D Helper</h1>
+
+    <!-- Grid 2 cột -->
+    <div class="grid-2">
+      <button id="te-le-button" class="btn">TẾ LỄ</button>
+      <button id="diem-danh-button" class="btn">ĐIỂM DANH</button>
+      <button id="van-dap-button" class="btn">VẤN ĐÁP</button>
+      <button id="tien-duyen-button" class="btn">TIÊN DUYÊN</button>
+      <button id="thuong-hoat-dong-button" class="btn">HOẠT ĐỘNG</button>
+      <button id="khoang-mach-button" class="btn">KHOÁNG MẠCH</button>
+      <button id="vong-quay-button" class="btn">VÒNG QUAY</button>
+      <button id="luan-vo-button" class="btn">LUẬN VÕ</button>
+      <button id="do-thach-button" class="btn">ĐỔ THẠCH</button>
+      <button id="lich-su-phim-button" class="btn">LỊCH SỬ</button>
+
+      <!-- THÍ LUYỆN với counter -->
+      <div class="btn-with-counter">
+        <button id="thi-luyen-tong-mon-button" class="btn">THÍ LUYỆN</button>
+        <div class="counter-controls hidden" id="thi-luyen-controls">
+          <span class="counter-display" id="thi-luyen-counter">0</span>
+          <div class="counter-buttons">
+            <button id="thi-luyen-increase" class="counter-btn" title="Tăng">+</button>
+            <button id="thi-luyen-decrease" class="counter-btn" title="Giảm">-</button>
+            <button id="thi-luyen-reset" class="counter-btn reset" title="Reset về 0">↻</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- BÍ CẢNH với counter -->
+      <div class="btn-with-counter">
+        <button id="bi-canh-button" class="btn">BÍ CẢNH</button>
+        <div class="counter-controls hidden" id="bi-canh-controls">
+          <span class="counter-display" id="bi-canh-counter">0</span>
+          <div class="counter-buttons">
+            <button id="bi-canh-increase" class="counter-btn" title="Tăng">+</button>
+            <button id="bi-canh-decrease" class="counter-btn" title="Giảm">-</button>
+            <button id="bi-canh-reset" class="counter-btn reset" title="Reset về 0">↻</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HOANG VỰC với counter -->
+      <div class="btn-with-counter">
+        <button id="hoang-vuc-button" class="btn">HOANG VỰC</button>
+        <div class="counter-controls hidden" id="hoang-vuc-controls">
+          <span class="counter-display" id="hoang-vuc-counter">0</span>
+          <div class="counter-buttons">
+            <button id="hoang-vuc-increase" class="counter-btn" title="Tăng">+</button>
+            <button id="hoang-vuc-decrease" class="counter-btn" title="Giảm">-</button>
+            <button id="hoang-vuc-reset" class="counter-btn reset" title="Reset về 0">↻</button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <div id="result-message" class="message" aria-live="polite"></div>
+    
+    <!-- Test button tạm thời -->
+    <button id="show-counter" style="margin: 10px; padding: 5px; background: red; color: white;">
+      SHOW STATUS
+    </button>
   </div>
+
   <script src="popup.js"></script>
 </body>
+
 </html>
