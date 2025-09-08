@@ -26,6 +26,19 @@
       <button id="luan-vo-button" class="btn">LUẬN VÕ</button>
       <button id="do-thach-button" class="btn">ĐỔ THẠCH</button>
       <button id="lich-su-phim-button" class="btn">LỊCH SỬ</button>
+      
+      <!-- PHÚC LỢI ĐƯỜNG với counter -->
+      <div class="btn-with-counter">
+        <button id="phuc-loi-duong-button" class="btn">PHÚC LỢI ĐƯỜNG</button>
+        <div class="counter-controls hidden" id="phuc-loi-duong-controls">
+          <span class="counter-display" id="phuc-loi-duong-counter">0</span>
+          <div class="counter-buttons">
+            <button id="phuc-loi-duong-increase" class="counter-btn" title="Tăng">+</button>
+            <button id="phuc-loi-duong-decrease" class="counter-btn" title="Giảm">-</button>
+            <button id="phuc-loi-duong-reset" class="counter-btn reset" title="Reset về 0">↻</button>
+          </div>
+        </div>
+      </div>
 
       <!-- THÍ LUYỆN với counter -->
       <div class="btn-with-counter">
@@ -69,7 +82,7 @@
     </div>
 
     <div id="result-message" class="message" aria-live="polite"></div>
-    
+
     <!-- Test button tạm thời -->
     <button id="show-counter" style="margin: 10px; padding: 5px; background: red; color: white;">
       SHOW STATUS

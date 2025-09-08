@@ -8,27 +8,31 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
-  // ===== COUNTER SYSTEM cho THÍ LUYỆN, BÍ CẢNH, HOANG VỰC =====
+  // ===== COUNTER SYSTEM cho THÍ LUYỆN, BÍ CẢNH, HOANG VỰC, PHÚC LỢI ĐƯỜNG =====
   const STORAGE_KEYS = {
     THI_LUYEN: 'hh3d_thi_luyen_counter',
     BI_CANH: 'hh3d_bi_canh_counter',
-    HOANG_VUC: 'hh3d_hoang_vuc_counter'
+    HOANG_VUC: 'hh3d_hoang_vuc_counter',
+    PHUC_LOI_DUONG: 'hh3d_phuc_loi_duong_counter'
   };
   
   let thiLuyenCounter = 0;
   let biCanhCounter = 0;
   let hoangVucCounter = 0;
+  let phucLoiDuongCounter = 0;
   
   const counterDisplays = {
     thiLuyen: document.getElementById('thi-luyen-counter'),
     biCanh: document.getElementById('bi-canh-counter'),
-    hoangVuc: document.getElementById('hoang-vuc-counter')
+    hoangVuc: document.getElementById('hoang-vuc-counter'),
+    phucLoiDuong: document.getElementById('phuc-loi-duong-counter')
   };
   
   const counterControls = {
     thiLuyen: document.getElementById('thi-luyen-controls'),
     biCanh: document.getElementById('bi-canh-controls'),
-    hoangVuc: document.getElementById('hoang-vuc-controls')
+    hoangVuc: document.getElementById('hoang-vuc-controls'),
+    phucLoiDuong: document.getElementById('phuc-loi-duong-controls')
   };
   
   console.log('Counter controls:', counterControls);
@@ -36,26 +40,30 @@ document.addEventListener("DOMContentLoaded", () => {
   const increaseButtons = {
     thiLuyen: document.getElementById('thi-luyen-increase'),
     biCanh: document.getElementById('bi-canh-increase'),
-    hoangVuc: document.getElementById('hoang-vuc-increase')
+    hoangVuc: document.getElementById('hoang-vuc-increase'),
+    phucLoiDuong: document.getElementById('phuc-loi-duong-increase')
   };
   
   const decreaseButtons = {
     thiLuyen: document.getElementById('thi-luyen-decrease'),
     biCanh: document.getElementById('bi-canh-decrease'),
-    hoangVuc: document.getElementById('hoang-vuc-decrease')
+    hoangVuc: document.getElementById('hoang-vuc-decrease'),
+    phucLoiDuong: document.getElementById('phuc-loi-duong-decrease')
   };
   
   const resetButtons = {
     thiLuyen: document.getElementById('thi-luyen-reset'),
     biCanh: document.getElementById('bi-canh-reset'),
-    hoangVuc: document.getElementById('hoang-vuc-reset')
+    hoangVuc: document.getElementById('hoang-vuc-reset'),
+    phucLoiDuong: document.getElementById('phuc-loi-duong-reset')
   };
 
   // Auto-hide timer cho các counter
   let autoHideTimers = {
     thiLuyen: null,
     biCanh: null,
-    hoangVuc: null
+    hoangVuc: null,
+    phucLoiDuong: null
   };
 
   // Show counter với auto-hide
@@ -107,6 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
       thiLuyenCounter = result[STORAGE_KEYS.THI_LUYEN] || 0;
       biCanhCounter = result[STORAGE_KEYS.BI_CANH] || 0;
       hoangVucCounter = result[STORAGE_KEYS.HOANG_VUC] || 0;
+      phucLoiDuongCounter = result[STORAGE_KEYS.PHUC_LOI_DUONG] || 0;
       // Chỉ update display, không lưu lại storage
       updateDisplaysOnly();
     } catch (error) {
@@ -114,6 +123,7 @@ document.addEventListener("DOMContentLoaded", () => {
       thiLuyenCounter = 0;
       biCanhCounter = 0;
       hoangVucCounter = 0;
+      phucLoiDuongCounter = 0;
       updateDisplaysOnly();
     }
   };
@@ -128,6 +138,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     if (counterDisplays.hoangVuc) {
       counterDisplays.hoangVuc.textContent = hoangVucCounter;
+    }
+    if (counterDisplays.phucLoiDuong) {
+      counterDisplays.phucLoiDuong.textContent = phucLoiDuongCounter;
     }
   };
 
@@ -165,6 +178,10 @@ document.addEventListener("DOMContentLoaded", () => {
       counterDisplays.hoangVuc.textContent = hoangVucCounter;
       await saveCounter('HOANG_VUC', hoangVucCounter);
     }
+    if (counterDisplays.phucLoiDuong) {
+      counterDisplays.phucLoiDuong.textContent = phucLoiDuongCounter;
+      await saveCounter('PHUC_LOI_DUONG', phucLoiDuongCounter);
+    }
   };
 
   // Setup counter controls
@@ -175,13 +192,15 @@ document.addEventListener("DOMContentLoaded", () => {
         if (type === 'THI_LUYEN') thiLuyenCounter++;
         else if (type === 'BI_CANH') biCanhCounter++;
         else if (type === 'HOANG_VUC') hoangVucCounter++;
+        else if (type === 'PHUC_LOI_DUONG') phucLoiDuongCounter++;
         
         updateCounterDisplay(displayElement);
         await updateAllCounterDisplays();
-        setResult(`Đã tăng counter ${label} lên ${type === 'THI_LUYEN' ? thiLuyenCounter : type === 'BI_CANH' ? biCanhCounter : hoangVucCounter}`);
+        const currentValue = type === 'THI_LUYEN' ? thiLuyenCounter : type === 'BI_CANH' ? biCanhCounter : type === 'HOANG_VUC' ? hoangVucCounter : phucLoiDuongCounter;
+        setResult(`Đã tăng counter ${label} lên ${currentValue}`);
         
         // Show counter với auto-hide
-        const typeKey = type === 'THI_LUYEN' ? 'thiLuyen' : type === 'BI_CANH' ? 'biCanh' : 'hoangVuc';
+        const typeKey = type === 'THI_LUYEN' ? 'thiLuyen' : type === 'BI_CANH' ? 'biCanh' : type === 'HOANG_VUC' ? 'hoangVuc' : 'phucLoiDuong';
         showCounter(typeKey);
       });
     }
@@ -189,18 +208,20 @@ document.addEventListener("DOMContentLoaded", () => {
     // Decrease counter  
     if (decreaseBtn) {
       decreaseBtn.addEventListener('click', async () => {
-        const currentValue = type === 'THI_LUYEN' ? thiLuyenCounter : type === 'BI_CANH' ? biCanhCounter : hoangVucCounter;
+        const currentValue = type === 'THI_LUYEN' ? thiLuyenCounter : type === 'BI_CANH' ? biCanhCounter : type === 'HOANG_VUC' ? hoangVucCounter : phucLoiDuongCounter;
         if (currentValue > 0) {
           if (type === 'THI_LUYEN') thiLuyenCounter--;
           else if (type === 'BI_CANH') biCanhCounter--;
           else if (type === 'HOANG_VUC') hoangVucCounter--;
+          else if (type === 'PHUC_LOI_DUONG') phucLoiDuongCounter--;
           
           updateCounterDisplay(displayElement);
           await updateAllCounterDisplays();
-          setResult(`Đã giảm counter ${label} xuống ${type === 'THI_LUYEN' ? thiLuyenCounter : type === 'BI_CANH' ? biCanhCounter : hoangVucCounter}`);
+          const newValue = type === 'THI_LUYEN' ? thiLuyenCounter : type === 'BI_CANH' ? biCanhCounter : type === 'HOANG_VUC' ? hoangVucCounter : phucLoiDuongCounter;
+          setResult(`Đã giảm counter ${label} xuống ${newValue}`);
           
           // Show counter với auto-hide
-          const typeKey = type === 'THI_LUYEN' ? 'thiLuyen' : type === 'BI_CANH' ? 'biCanh' : 'hoangVuc';
+          const typeKey = type === 'THI_LUYEN' ? 'thiLuyen' : type === 'BI_CANH' ? 'biCanh' : type === 'HOANG_VUC' ? 'hoangVuc' : 'phucLoiDuong';
           showCounter(typeKey);
         } else {
           setResult(`Counter ${label} đã ở mức 0, không thể giảm thêm`, true);
@@ -214,13 +235,14 @@ document.addEventListener("DOMContentLoaded", () => {
         if (type === 'THI_LUYEN') thiLuyenCounter = 0;
         else if (type === 'BI_CANH') biCanhCounter = 0;
         else if (type === 'HOANG_VUC') hoangVucCounter = 0;
+        else if (type === 'PHUC_LOI_DUONG') phucLoiDuongCounter = 0;
         
         updateCounterDisplay(displayElement);
         await updateAllCounterDisplays();
         setResult(`Đã reset counter ${label} về 0`);
         
         // Show counter với auto-hide
-        const typeKey = type === 'THI_LUYEN' ? 'thiLuyen' : type === 'BI_CANH' ? 'biCanh' : 'hoangVuc';
+        const typeKey = type === 'THI_LUYEN' ? 'thiLuyen' : type === 'BI_CANH' ? 'biCanh' : type === 'HOANG_VUC' ? 'hoangVuc' : 'phucLoiDuong';
         showCounter(typeKey);
       });
     }
@@ -230,6 +252,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupCounterControls('THI_LUYEN', thiLuyenCounter, counterDisplays.thiLuyen, increaseButtons.thiLuyen, decreaseButtons.thiLuyen, resetButtons.thiLuyen, 'Thí Luyện');
   setupCounterControls('BI_CANH', biCanhCounter, counterDisplays.biCanh, increaseButtons.biCanh, decreaseButtons.biCanh, resetButtons.biCanh, 'Bí Cảnh');
   setupCounterControls('HOANG_VUC', hoangVucCounter, counterDisplays.hoangVuc, increaseButtons.hoangVuc, decreaseButtons.hoangVuc, resetButtons.hoangVuc, 'Hoang Vực');
+  setupCounterControls('PHUC_LOI_DUONG', phucLoiDuongCounter, counterDisplays.phucLoiDuong, increaseButtons.phucLoiDuong, decreaseButtons.phucLoiDuong, resetButtons.phucLoiDuong, 'Phúc Lợi Đường');
 
   // Load counters khi popup mở
   loadCounters();
@@ -242,6 +265,7 @@ document.addEventListener("DOMContentLoaded", () => {
       showCounter('thiLuyen');
       showCounter('biCanh');
       showCounter('hoangVuc');
+      showCounter('phucLoiDuong');
       setResult('Đã gọi showCounter tất cả counters');
     });
   }
@@ -287,6 +311,39 @@ document.addEventListener("DOMContentLoaded", () => {
         else setResult(res?.error || "Lỗi không xác định", true);
       } catch (e) {
         setResult(e?.message || String(e), true);
+      }
+    });
+  }
+
+  // Nút PHÚC LỢI ĐƯỜNG với counter tự động tăng
+  const phucLoiDuongBtn = document.getElementById("phuc-loi-duong-button");
+  if (phucLoiDuongBtn) {
+    phucLoiDuongBtn.addEventListener("click", async () => {
+      console.log('PHÚC LỢI ĐƯỜNG button clicked');
+      const url = "https://hoathinh3d.mx/phuc-loi-duong";
+      try {
+        const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
+        console.log('Response:', res);
+        if (res?.ok) {
+          // Tự động tăng counter khi thành công
+          phucLoiDuongCounter++;
+          updateCounterDisplay(counterDisplays.phucLoiDuong);
+          await updateAllCounterDisplays();
+          setResult(`Đã Mở Phúc Lợi Đường (Lần ${phucLoiDuongCounter})`);
+          // Show counter với auto-hide
+          console.log('About to call showCounter for phucLoiDuong');
+          showCounter('phucLoiDuong');
+        } else {
+          setResult(res?.error || "Lỗi không xác định", true);
+          // Thử show counter ngay cả khi fail để test
+          console.log('Button failed, but showing counter for testing');
+          showCounter('phucLoiDuong');
+        }
+      } catch (e) {
+        setResult(e?.message || String(e), true);
+        // Thử show counter ngay cả khi error để test
+        console.log('Button error, but showing counter for testing');
+        showCounter('phucLoiDuong');
       }
     });
   }

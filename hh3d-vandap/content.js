@@ -9,7 +9,7 @@ class VanDapHelper {
         this.questionCount = 0;
         this.maxQuestions = 5;
         this.observer = null;
-        this.autoMode = false; // Chế độ tự động hoàn toàn
+        this.autoMode = true; // Chế độ tự động hoàn toàn - MẶC ĐỊNH BẬT
         this.autoClickDelay = 1000; // Delay trước khi click (ms)
         this.nextQuestionDelay = 1000; // Delay chờ câu hỏi tiếp theo sau khi click (ms) - UPDATED: giảm xuống 1s
         this.lastQuestionTime = 0; // Thời gian câu hỏi cuối
@@ -19,6 +19,7 @@ class VanDapHelper {
         this.isProcessing = false; // Flag để tránh xử lý đồng thời - ADDED
         
         this.log('info', `Initialized in ${this.isTestMode ? 'TEST' : 'PROD'} mode`);
+        this.log('info', `Auto mode mặc định: ${this.autoMode ? 'BẬT' : 'TẮT'}`);
         this.log('info', `URL: ${window.location.href}`);
         
         this.init();
@@ -169,7 +170,7 @@ class VanDapHelper {
      */
     cleanup() {
         this.isActive = false;
-        this.autoMode = false;
+        this.autoMode = true; // Giữ auto mode bật sau cleanup
         this.autoClick = false;
         this.currentQuestion = null;
         this.currentAnswer = null;
@@ -195,6 +196,7 @@ class VanDapHelper {
     // Thiết lập chính
     setup() {
         console.log('[VanDap Helper] Setting up...');
+        this.log('info', `🚀 Chế độ tự động hiện tại: ${this.autoMode ? 'BẬT' : 'TẮT'}`);
         
         // Đánh dấu đã active
         this.isActive = true;
@@ -207,6 +209,9 @@ class VanDapHelper {
         
         // Kiểm tra câu hỏi ban đầu với delay lớn hơn để DOM load xong
         setTimeout(() => {
+            if (this.autoMode) {
+                this.log('info', '🔥 Auto mode đã sẵn sàng! Extension sẽ tự động trả lời câu hỏi.');
+            }
             this.checkForNewQuestion();
         }, 2000);
     }
@@ -560,13 +565,6 @@ class VanDapHelper {
      * Kiểm tra câu hỏi mới với logic tránh duplicate và limit 5 câu
      */
     checkForNewQuestion() {
-        // Kiểm tra xem đã đủ 5 câu hỏi chưa
-        if (this.questionCount >= this.maxQuestions) {
-            this.log('info', `Đã hoàn thành ${this.maxQuestions} câu hỏi. Dừng auto mode.`);
-            this.stopAutoMode();
-            return;
-        }
-
         // Kiểm tra xem đang xử lý câu hỏi không
         if (this.isProcessing) {
             return;
@@ -599,6 +597,7 @@ class VanDapHelper {
         // Cập nhật thông tin câu hỏi
         this.currentQuestion = currentQuestion;
         this.questionCount++;
+        this.log('info', `Question count increased to: ${this.questionCount}/${this.maxQuestions}`);
         this.lastQuestionTime = Date.now();
         
         // Thêm vào set câu hỏi đã xử lý
@@ -627,7 +626,7 @@ class VanDapHelper {
                         
                         // Nếu đã đủ 5 câu thì dừng
                         if (this.questionCount >= this.maxQuestions) {
-                            this.log('info', 'Quiz completed! Stopping auto mode.');
+                            this.log('info', `Quiz completed! Question count: ${this.questionCount}/${this.maxQuestions}. Stopping auto mode.`);
                             this.stopAutoMode();
                         }
                     }, this.nextQuestionDelay); // 1s delay
@@ -709,9 +708,10 @@ class VanDapHelper {
      */
     setAutoMode(enabled) {
         this.autoMode = enabled;
-        this.log('info', 'Auto mode:', enabled ? 'ENABLED' : 'DISABLED');
+        this.log('info', `🚀 Chế độ tự động hoàn toàn: ${enabled ? 'BẬT' : 'TẮT'}`);
         
         if (enabled) {
+            this.log('info', '🎯 Extension sẽ tự động tìm đáp án, click và chuyển câu hỏi tiếp theo');
             // Reset trạng thái để bắt đầu fresh
             this.isProcessing = false;
             

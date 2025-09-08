@@ -1,0 +1,19 @@
+curl 'https://hoathinh3d.mx/wp-content/themes/halimmovies-child/hh3d-ajax.php' \
+  -H 'accept: application/json, text/javascript, */*; q=0.01' \
+  -H 'accept-language: en-US,en;q=0.9,vi;q=0.8,ja;q=0.7' \
+  -H 'cache-control: no-cache' \
+  -H 'content-type: application/x-www-form-urlencoded; charset=UTF-8' \
+  -b '_gid=GA1.2.640189438.1756294374; __PPU_puid=16748890385766985433; UGVyc2lzdFN0b3JhZ2U=%7B%7D; wordpress_logged_in_a99e2a311315d4bf9ca6fd41d69c614b=huandao1%7C1757997034%7C7BK2lwvlvekBWSGUKxpSkMR0gSufsJG9BEsEuaM4HGu%7C908168642dd52f44209d7932e092a53a2b43354ca5d141f300fe646cbad210ca; fakesessid=dd1bd1201fa78c230cd163abcd4a88f8; wpdiscuz_nonce_a99e2a311315d4bf9ca6fd41d69c614b=a118da8b28; WPSESSID_4b5395d62a97818c5a293322494473fd=glkluliitqrt0r80lk2tr60fvj; halim_recent_posts=%5B671222%2C409053%2C683033%2C642450%2C679034%2C640475%2C734812%2C729914%2C220236%2C673620%2C635416%2C786325%2C790377%2C657355%2C622123%2C2080%2C245682%2C719693%2C646131%2C718222%2C2052%2C835876%2C2074%2C2078%2C239372%2C1712%2C672761%2C421261%2C1968%2C782849%2C121%2C764582%2C15137%2C1321%2C20224%2C1264%2C443243%2C531312%2C122789%2C48302%2C629230%2C665776%2C526576%2C712009%2C740%2C10%2C127%2C645582%2C636981%2C642862%2C22716%2C663713%2C218406%2C716280%2C60534%2C1031%2C830048%2C843%2C785913%2C1766%2C740508%2C31835%2C648514%2C1183%2C133%2C784789%2C655021%2C142591%2C665961%5D; _gat_gtag_UA_201868768_1=1; _ga_TM9F61SJFR=GS2.1.s1756835779$o181$g1$t1756835893$j58$l0$h0; _ga=GA1.1.1662865113.1754343049' \
+  -H 'origin: https://hoathinh3d.mx' \
+  -H 'pragma: no-cache' \
+  -H 'priority: u=1, i' \
+  -H 'referer: https://hoathinh3d.mx/phuc-loi-duong?t=89709' \
+  -H 'sec-ch-ua: "Google Chrome";v="137", "Chromium";v="137", "Not/A)Brand";v="24"' \
+  -H 'sec-ch-ua-mobile: ?0' \
+  -H 'sec-ch-ua-platform: "Windows"' \
+  -H 'sec-fetch-dest: empty' \
+  -H 'sec-fetch-mode: cors' \
+  -H 'sec-fetch-site: same-origin' \
+  -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/137.0.0.0 Safari/537.36' \
+  -H 'x-requested-with: XMLHttpRequest' \
+  --data-raw 'action=open_chest_pl&security=f64c1ade12&chest_id=2'
