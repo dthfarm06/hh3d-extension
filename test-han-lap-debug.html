@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Hàn Lập Debug - HH3D Extension</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        #question {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .options {
+            margin: 20px 0;
+        }
+        
+        .option {
+            display: block;
+            width: 100%;
+            padding: 15px 20px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+        
+        .option.correct {
+            background: #c8e6c9;
+            border-color: #4caf50;
+        }
+        
+        .debug-info {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test Debug: Câu hỏi Hàn Lập</h1>
+    
+    <div class="debug-info">
+        <strong>Debug Info:</strong><br>
+        - URL: <span id="current-url"></span><br>
+        - Mode: <span id="current-mode"></span><br>
+        - Extension Active: <span id="extension-status">Checking...</span>
+    </div>
+    
+    <!-- Đây là câu hỏi gốc từ trang web với chữ thường "lập" -->
+    <h2 id="question">Hàn lập sở hữu những vật phẩm nào dưới đây ?</h2>
+    
+    <div class="options">
+        <button class="option" data-answer="Thanh Trúc Phong Vân Kiếm">Thanh Trúc Phong Vân Kiếm</button>
+        <button class="option" data-answer="Âm Dương Kiếm">Âm Dương Kiếm</button>
+        <button class="option" data-answer="Phá Thiên Kiếm">Phá Thiên Kiếm</button>
+        <button class="option" data-answer="Bắc Minh Kiếm">Bắc Minh Kiếm</button>
+    </div>
+    
+    <div class="debug-info">
+        <strong>Expected Answer:</strong> Thanh Trúc Phong Vân Kiếm<br>
+        <strong>Question in DB:</strong> "Hàn Lập sở hữu những vật phẩm nào dưới đây ?" (chữ "Lập" viết HOA)<br>
+        <strong>Question in HTML:</strong> "Hàn lập sở hữu những vật phẩm nào dưới đây ?" (chữ "lập" viết thường)<br>
+        <strong>Issue:</strong> Case sensitivity mismatch
+    </div>
+    
+    <div id="console-log" class="debug-info">
+        <strong>Console Logs:</strong><br>
+        <div id="log-content"></div>
+    </div>
+
+    <script>
+        // Debug thông tin
+        document.getElementById('current-url').textContent = window.location.href;
+        document.getElementById('current-mode').textContent = window.location.protocol === 'file:' ? 'TEST MODE' : 'PRODUCTION MODE';
+        
+        // Capture console logs để hiển thị
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        const originalError = console.error;
+        const logContent = document.getElementById('log-content');
+        
+        function addLog(level, message, data) {
+            const timestamp = new Date().toLocaleTimeString();
+            const logDiv = document.createElement('div');
+            logDiv.style.color = level === 'error' ? 'red' : level === 'warn' ? 'orange' : 'black';
+            logDiv.textContent = `[${timestamp}] ${level.toUpperCase()}: ${message} ${data ? JSON.stringify(data) : ''}`;
+            logContent.appendChild(logDiv);
+            logContent.scrollTop = logContent.scrollHeight;
+        }
+        
+        console.log = function(message, data) {
+            originalLog.apply(console, arguments);
+            if (message && message.includes('VanDap Helper')) {
+                addLog('info', message, data);
+            }
+        };
+        
+        console.warn = function(message, data) {
+            originalWarn.apply(console, arguments);
+            if (message && message.includes('VanDap Helper')) {
+                addLog('warn', message, data);
+            }
+        };
+        
+        console.error = function(message, data) {
+            originalError.apply(console, arguments);
+            if (message && message.includes('VanDap Helper')) {
+                addLog('error', message, data);
+            }
+        };
+        
+        // Kiểm tra extension status
+        setTimeout(() => {
+            const extensionElement = document.querySelector('.vandap-helper-active');
+            document.getElementById('extension-status').textContent = 
+                extensionElement ? 'Active' : 'Not Active/Not Detected';
+        }, 2000);
+        
+        // Handle option clicks
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                // Remove previous selections
+                document.querySelectorAll('.option').forEach(opt => opt.classList.remove('correct'));
+                
+                // Mark current selection
+                this.classList.add('correct');
+                
+                const selectedAnswer = this.getAttribute('data-answer');
+                addLog('info', `User clicked option: ${selectedAnswer}`, null);
+            });
+        });
+        
+        // Test function để check extension
+        window.testExtension = function() {
+            console.log('[VanDap Helper] Manual test trigger');
+            
+            // Simulate extension detection
+            const question = document.getElementById('question').textContent.trim();
+            console.log('[VanDap Helper] Question detected:', question);
+            
+            // Log comparison
+            const dbQuestion = "Hàn Lập sở hữu những vật phẩm nào dưới đây ?";
+            const htmlQuestion = question;
+            
+            console.log('[VanDap Helper] DB Question:', dbQuestion);
+            console.log('[VanDap Helper] HTML Question:', htmlQuestion);
+            console.log('[VanDap Helper] Exact match:', dbQuestion === htmlQuestion);
+            console.log('[VanDap Helper] Case-insensitive match:', dbQuestion.toLowerCase() === htmlQuestion.toLowerCase());
+        };
+        
+        // Auto trigger test sau 1 giây
+        setTimeout(() => {
+            window.testExtension();
+        }, 1000);
+    </script>
+</body>
+</html>

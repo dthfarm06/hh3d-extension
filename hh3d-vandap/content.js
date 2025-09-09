@@ -267,7 +267,7 @@ class VanDapHelper {
         let questionText = null;
         let foundElement = null;
         
-        console.log('[VanDap Helper] Detecting question...');
+        this.log('info', 'Detecting question...');
         
         if (this.isTestMode) {
             // Test mode selectors
@@ -278,8 +278,10 @@ class VanDapHelper {
                 if (element && element.textContent.trim()) {
                     questionText = element.textContent.trim();
                     foundElement = element;
-                    console.log(`[VanDap Helper] Found question with selector "${selector}":`, questionText);
+                    this.log('info', `Found question with selector "${selector}": "${questionText}"`);
                     break;
+                } else {
+                    this.log('warn', `No element found with selector "${selector}"`);
                 }
             }
         } else {
@@ -350,21 +352,32 @@ class VanDapHelper {
     findAnswer(question) {
         if (!question) return null;
         
-        // Làm sạch text để so sánh tốt hơn
-        const cleanQuestion = question.replace(/\s+/g, ' ').trim();
+        // Làm sạch text để so sánh tốt hơn (bao gồm cả normalize case)
+        const cleanQuestion = question.replace(/\s+/g, ' ').trim().toLowerCase();
+        this.log('info', `Searching for question: "${question}" -> cleaned: "${cleanQuestion}"`);
         
-        // Tìm exact match trước
+        // Tìm exact match trước (case-insensitive)
         let foundItem = questionData.find(item => 
-            item.cau_hoi.replace(/\s+/g, ' ').trim() === cleanQuestion
+            item.cau_hoi.replace(/\s+/g, ' ').trim().toLowerCase() === cleanQuestion
         );
         
-        // Nếu không tìm thấy exact match, tìm partial match
-        if (!foundItem) {
+        if (foundItem) {
+            this.log('info', `Found exact match: "${foundItem.cau_hoi}" -> "${foundItem.dap_an}"`);
+        } else {
+            this.log('warn', `No exact match found for: "${cleanQuestion}"`);
+            
+            // Nếu không tìm thấy exact match, tìm partial match (case-insensitive)
             foundItem = questionData.find(item => {
-                const cleanDbQuestion = item.cau_hoi.replace(/\s+/g, ' ').trim();
+                const cleanDbQuestion = item.cau_hoi.replace(/\s+/g, ' ').trim().toLowerCase();
                 return cleanDbQuestion.includes(cleanQuestion) || 
                        cleanQuestion.includes(cleanDbQuestion);
             });
+            
+            if (foundItem) {
+                this.log('info', `Found partial match: "${foundItem.cau_hoi}" -> "${foundItem.dap_an}"`);
+            } else {
+                this.log('error', `No match found for question: "${question}"`);
+            }
         }
         
         return foundItem;
@@ -981,7 +994,7 @@ const questionData = [
     },
     {
         "stt": 32,
-        "cau_hoi": "Hàn Lập sở hữu những vật phẩm nào dưới đây ?",
+        "cau_hoi": "Hàn lập sở hữu những vật phẩm nào dưới đây ?",
         "dap_an": "Thanh Trúc Phong Vân Kiếm"
     },
     {
