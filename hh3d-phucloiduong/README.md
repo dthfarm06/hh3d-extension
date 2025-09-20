@@ -1,6 +1,6 @@
 # PHÚC LỢI ĐƯỜNG Extension
 
-Chrome Extension tự động hóa chức năng Phúc Lợi Đường cho game hoathinh3d.mx
+Chrome Extension tự động hóa chức năng Phúc Lợi Đường cho game hoathinh3d.lol
 
 ## 🎁 Tính năng
 
@@ -21,7 +21,7 @@ Chrome Extension tự động hóa chức năng Phúc Lợi Đường cho game h
 ## 📱 Sử dụng
 
 ### Cách 1: Tự động
-1. Mở trang https://hoathinh3d.mx/phuc-loi-duong
+1. Mở trang https://hoathinh3d.lol/phuc-loi-duong
 2. Extension sẽ tự động mở rương theo thứ tự
 
 ### Cách 2: Thủ công  
@@ -42,7 +42,7 @@ Chrome Extension tự động hóa chức năng Phúc Lợi Đường cho game h
 ### URL Configuration (config.js)
 ```javascript
 PROD_URLS: {
-    PHUC_LOI_DUONG: 'https://hoathinh3d.mx/phuc-loi-duong'
+    PHUC_LOI_DUONG: 'https://hoathinh3d.lol/phuc-loi-duong'
 }
 ```
 
@@ -116,7 +116,7 @@ Extension cần các quyền sau:
 - `tabs`: Quản lý tabs
 - `storage`: Lưu trạng thái
 - `alarms`: Đếm ngược thời gian
-- `https://hoathinh3d.mx/*`: Truy cập website game
+- `https://hoathinh3d.lol/*`: Truy cập website game
 
 ## 🆘 Troubleshooting
 
@@ -145,5 +145,5 @@ Extension cần các quyền sau:
 ---
 
 **Developed by**: GitHub Copilot  
-**Game**: Hoạt Hình 3D (hoathinh3d.mx)  
+**Game**: Hoạt Hình 3D (hoathinh3d.lol)  
 **License**: MIT

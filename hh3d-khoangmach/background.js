@@ -236,7 +236,7 @@ async function handleRewardTrigger() {
 async function findMiningTab() {
   try {
     const tabs = await chrome.tabs.query({
-      url: ["*://hoathinh3d.mx/*khoang-mach?t=ab487", "*://www.hoathinh3d.mx/*khoang-mach?t=ab487"]
+      url: ["*://hoathinh3d.lol/*khoang-mach?t=ab487", "*://www.hoathinh3d.lol/*khoang-mach?t=ab487"]
     });
     
     return tabs.find(tab => tab.url.includes('khoang-mach')) || null;

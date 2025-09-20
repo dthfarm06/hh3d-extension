@@ -8,7 +8,7 @@ from typing import Tuple, Dict, Any, Optional, Union
 REQUEST_TXT = "request.txt"
 ROOM_IDS_JSON = "wedding_room_ids.json"
 LOG_FILE = "wedding_bless_log.txt"
-CHECK_BASE_URL = "https://hoathinh3d.mx/phong-cuoi?id={id}"
+CHECK_BASE_URL = "https://hoathinh3d.lol/phong-cuoi?id={id}"
 CHECK_INTERVAL_SECONDS = 600  # 10 minutes
 
 def load_current_id(path: str) -> int:

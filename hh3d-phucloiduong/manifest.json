@@ -4,13 +4,13 @@
   "version": "1.0",
   "description": "Extension tự động Phúc Lợi Đường",
   "permissions": ["activeTab", "scripting", "tabs", "storage", "alarms"],
-  "host_permissions": ["https://hoathinh3d.mx/*", "file:///*"],
+  "host_permissions": ["https://hoathinh3d.lol/*", "file:///*"],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://hoathinh3d.mx/*", "file:///*"],
+      "matches": ["https://hoathinh3d.lol/*", "file:///*"],
       "js": ["config.js", "content.js"],
       "run_at": "document_idle"
     }

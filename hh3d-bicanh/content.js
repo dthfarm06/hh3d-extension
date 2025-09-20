@@ -381,7 +381,7 @@ class BossMonitor {
       if (this.isEnabled && this.gameState.canChallenge) {
         this.autoChallenge();
       }
-    }, 1000);
+    }, 450000);
 
     // Initial state check
     this.monitorGameState();

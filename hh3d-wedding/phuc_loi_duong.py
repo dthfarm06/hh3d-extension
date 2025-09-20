@@ -8,7 +8,7 @@ def log(msg: str):
     print(f"[{datetime.now().strftime('%Y-%m-%d %H:%M:%S')}] {msg}")
 
 def main():
-    url = "https://hoathinh3d.mx/wp-content/themes/halimmovies-child/hh3d-ajax.php"
+    url = "https://hoathinh3d.lol/wp-content/themes/halimmovies-child/hh3d-ajax.php"
 
     # Đọc nội dung file phuc_loi_duong.txt
     with open("phuc_loi_duong.txt", "r", encoding="utf-8") as f:
@@ -20,10 +20,10 @@ def main():
         "accept-language": "en-US,en;q=0.9,vi;q=0.8,ja;q=0.7",
         "cache-control": "no-cache",
         "content-type": "application/x-www-form-urlencoded; charset=UTF-8",
-        "origin": "https://hoathinh3d.mx",
+        "origin": "https://hoathinh3d.lol",
         "pragma": "no-cache",
         "priority": "u=1, i",
-        "referer": "https://hoathinh3d.mx/phuc-loi-duong?t=cfb12",
+        "referer": "https://hoathinh3d.lol/phuc-loi-duong?t=cfb12",
         "sec-ch-ua": '"Google Chrome";v="137", "Chromium";v="137", "Not/A)Brand";v="24"',
         "sec-ch-ua-mobile": "?0",
         "sec-ch-ua-platform": '"Windows"',

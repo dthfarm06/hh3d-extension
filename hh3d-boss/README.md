@@ -4,7 +4,7 @@ Chrome Extension tự động hỗ trợ đánh boss trong game "Hoang Vực" v�
 
 ## 🆕 Tính năng mới - Auto URL Detection & Enhanced Countdown Parsing
 
-- 🎯 **Auto URL Detection**: Tự động phát hiện khi mở tab `https://hoathinh3d.mx/hoang-vuc?t=xxxxx`
+- 🎯 **Auto URL Detection**: Tự động phát hiện khi mở tab `https://hoathinh3d.lol/hoang-vuc?t=xxxxx`
 - 🚀 **Auto Activation**: Tự động kích hoạt extension khi phát hiện URL target
 - 🔔 **Smart Notification**: Thông báo khi extension được kích hoạt tự động
 - 📊 **Real-time Monitoring**: Theo dõi tab changes và URL updates
@@ -50,19 +50,19 @@ Extension tự động detect element `<div id="countdown-timer">` với format:
 
 Extension sẽ **TỰ ĐỘNG KÍCH HOẠT** khi phát hiện URL theo pattern:
 ```
-https://hoathinh3d.mx/hoang-vuc?t=<số bất kì>
+https://hoathinh3d.lol/hoang-vuc?t=<số bất kì>
 ```
 
 ### Ví dụ URLs hợp lệ:
-- `https://hoathinh3d.mx/hoang-vuc?t=123`
-- `https://hoathinh3d.mx/hoang-vuc?t=999999`
-- `https://hoathinh3d.mx/hoang-vuc?t=1`
-- `https://hoathinh3d.mx/hoang-vuc?t=42&other=param`
+- `https://hoathinh3d.lol/hoang-vuc?t=123`
+- `https://hoathinh3d.lol/hoang-vuc?t=999999`
+- `https://hoathinh3d.lol/hoang-vuc?t=1`
+- `https://hoathinh3d.lol/hoang-vuc?t=42&other=param`
 
 ### Ví dụ URLs KHÔNG hợp lệ:
-- `https://hoathinh3d.mx/hoang-vuc` (thiếu ?t=số)
-- `https://hoathinh3d.mx/hoang-vuc?t=` (thiếu số)
-- `https://hoathinh3d.mx/hoang-vuc?t=abc` (không phải số)
+- `https://hoathinh3d.lol/hoang-vuc` (thiếu ?t=số)
+- `https://hoathinh3d.lol/hoang-vuc?t=` (thiếu số)
+- `https://hoathinh3d.lol/hoang-vuc?t=abc` (không phải số)
 - `https://othersite.com/hoang-vuc?t=123` (sai domain)
 
 ## 🔧 Cài đặt và Test
@@ -83,7 +83,7 @@ build.bat
 ### Bước 3: Test Auto URL Detection
 
 #### 🧪 Phương pháp 1: Test với URL thật
-1. Navigate đến: `https://hoathinh3d.mx/hoang-vuc?t=123`
+1. Navigate đến: `https://hoathinh3d.lol/hoang-vuc?t=123`
 2. Mở Chrome DevTools (F12) → Console tab
 3. Kiểm tra logs của extension:
    ```
@@ -105,7 +105,7 @@ build.bat
 #### Background Script Logs:
 ```javascript
 [Boss Helper] Tab listeners initialized
-[Boss Helper] Target URL detected in tab 123: https://hoathinh3d.mx/hoang-vuc?t=456
+[Boss Helper] Target URL detected in tab 123: https://hoathinh3d.lol/hoang-vuc?t=456
 [Boss Helper] Extension activated for tab 123
 [Boss Helper] Content script activated successfully in tab 123
 ```
@@ -114,8 +114,8 @@ build.bat
 ```javascript
 [Boss Helper] Initialized in PROD mode
 [Boss Helper] Target URL: YES
-[Boss Helper] Current URL: https://hoathinh3d.mx/hoang-vuc?t=123
-[Boss Helper] Auto-activation triggered for URL: https://hoathinh3d.mx/hoang-vuc?t=123
+[Boss Helper] Current URL: https://hoathinh3d.lol/hoang-vuc?t=123
+[Boss Helper] Auto-activation triggered for URL: https://hoathinh3d.lol/hoang-vuc?t=123
 [Boss Helper] Boss monitor auto-started successfully!
 ```
 
@@ -141,7 +141,7 @@ build.bat
 4. Bật extension và xem auto-cycle với countdown 30s
 
 #### PROD MODE (Website):
-1. Vào `https://hoathinh3d.mx/hoang-vuc` (có thể có query parameters như `?t=b3ddd`)
+1. Vào `https://hoathinh3d.lol/hoang-vuc` (có thể có query parameters như `?t=b3ddd`)
 2. Click icon extension → Popup sẽ hiện "Mode: PROD"  
 3. Bật extension và để chạy tự động
 
@@ -190,7 +190,7 @@ Khi bật extension, quy trình auto-boss được thực hiện liên tục cho
 - **Tính năng**: Đầy đủ workflow như PROD mode
 
 ### PROD MODE  
-- **URL**: `https://hoathinh3d.mx/hoang-vuc*` (bao gồm query parameters như `?t=b3ddd`)
+- **URL**: `https://hoathinh3d.lol/hoang-vuc*` (bao gồm query parameters như `?t=b3ddd`)
 - **Mục đích**: Sử dụng thực tế trên game Hoang Vực
 - **Tính năng**: Full automation
 

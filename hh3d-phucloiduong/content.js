@@ -1,260 +1,347 @@
-// Content script cho PHÚC LỢI ĐƯỜNG extension
+// Content script cho PHÚC LỢI ĐƯỜNG extension với Test Mode
 console.log('🚀 PHÚC LỢI ĐƯỜNG Content script loaded');
+
+// Configuration
+const CONFIG = {
+  COUNTDOWN_CHECK_INTERVAL: 10 * 60 * 1000, // 10 phút (production)
+  TEST_MODE_INTERVAL: 30 * 1000, // 30 giây (test mode)
+  COUNTDOWN_SELECTOR: '#countdown-timer',
+  CHEST_SELECTORS: [
+    '.chest-box[data-id="1"]',
+    '.chest-box[data-id="2"]', 
+    '.chest-box[data-id="3"]',
+    '.chest-box[data-id="4"]'
+  ],
+  NOTIFICATION_DURATION: 5000
+};
+
+// Test Mode Detection
+const isTestMode = () => {
+  return localStorage.getItem('phucLoiDuong_testMode') === 'true' || 
+         window.location.search.includes('test=true') ||
+         window.location.hostname === 'localhost';
+};
+
+const getCheckInterval = () => {
+  const interval = isTestMode() ? CONFIG.TEST_MODE_INTERVAL : CONFIG.COUNTDOWN_CHECK_INTERVAL;
+  console.log(`⏰ Check interval: ${interval}ms (Test mode: ${isTestMode()})`);
+  return interval;
+};
+
+// Test Mode Controls
+const enableTestMode = () => {
+  localStorage.setItem('phucLoiDuong_testMode', 'true');
+  console.log('🧪 Test Mode ENABLED - Check interval: 30 giây');
+  showNotification('🧪 Test Mode ENABLED - Kiểm tra mỗi 30 giây', 'info');
+  location.reload();
+};
+
+const disableTestMode = () => {
+  localStorage.removeItem('phucLoiDuong_testMode');
+  console.log('🏭 Production Mode - Check interval: 10 phút');
+  showNotification('🏭 Production Mode - Kiểm tra mỗi 10 phút', 'info');
+  location.reload();
+};
+
+// Expose test controls to console
+window.enableTestMode = enableTestMode;
+window.disableTestMode = disableTestMode;
+window.isTestMode = isTestMode;
 
 // Tự động click rương khi vào trang phúc lợi đường
 function autoAttendanceOnLoad() {
   const currentUrl = window.location.href;
   
   // Kiểm tra trang phúc lợi đường
-  if (currentUrl.includes('hoathinh3d.mx/phuc-loi-duong') || 
+  if (currentUrl.includes('hoathinh3d.lol/phuc-loi-duong') || 
       currentUrl.includes('mock-phucloiuong.html')) {
-    console.log('🎁 Đã vào trang Phúc Lợi Đường, bắt đầu tự động click rương...');
+    console.log('🎁 Đã vào trang Phúc Lợi Đường, bắt đầu tự động kiểm tra countdown...');
     
-    // Đợi trang load hoàn toàn
-    setTimeout(() => {
-      const result = autoClickTreasureChests();
-      if (result) {
-        console.log('✅ ' + result);
-        showNotification('✅ ' + result, 'success');
-      } else {
-        console.log('❌ Không tìm thấy rương nào để mở');
-        showNotification('❌ Không tìm thấy rương nào để mở trên trang này', 'error');
-      }
-    }, 2000);
+    // Log current mode
+    if (isTestMode()) {
+      console.log('🧪 TEST MODE ACTIVE - Kiểm tra mỗi 30 giây');
+      showNotification('🧪 TEST MODE - Kiểm tra mỗi 30 giây', 'warning', 3000);
+    } else {
+      console.log('🏭 Production mode - Kiểm tra mỗi 10 phút');
+    }
+    
+    // Bắt đầu kiểm tra countdown
+    startCountdownChecker();
+  } else {
+    console.log('📍 Content script loaded on:', currentUrl);
   }
 }
 
-// Hiển thị thông báo
-function showNotification(message, type = 'info') {
-  // Tạo div thông báo
+// Hàm kiểm tra countdown và tự động click rương
+function checkCountdownAndClickChest() {
+  console.log('🔍 Đang kiểm tra countdown timer...');
+  
+  // Tìm countdown timer
+  const countdownElement = document.querySelector(CONFIG.COUNTDOWN_SELECTOR);
+  if (!countdownElement) {
+    console.log('❌ Không tìm thấy countdown timer');
+    showNotification('❌ Không tìm thấy countdown timer', 'error');
+    return;
+  }
+  
+  const countdownText = countdownElement.textContent.trim();
+  console.log('⏰ Countdown hiện tại:', countdownText);
+  
+  // Cập nhật icon status
+  chrome.runtime.sendMessage({
+    type: 'updateIcon',
+    status: 'checking'
+  });
+  
+  // Kiểm tra nếu countdown = 00:00
+  if (countdownText === '00:00') {
+    console.log('🎯 Countdown = 00:00, bắt đầu tự động click rương!');
+    showNotification('🎯 Countdown = 00:00, tự động click rương!', 'success');
+    
+    // Đợi 2 giây rồi click rương
+    setTimeout(() => {
+      autoClickTreasureChests();
+    }, 2000);
+  } else {
+    console.log('⏳ Countdown chưa về 00:00, tiếp tục chờ...');
+    const nextCheck = isTestMode() ? '30 giây' : '10 phút';
+    showNotification(`⏳ Countdown: ${countdownText}, kiểm tra lại sau ${nextCheck}`, 'info');
+  }
+}
+
+// Hàm tự động click tất cả rương theo thứ tự
+function autoClickTreasureChests() {
+  console.log('🗝️ Bắt đầu tự động click rương...');
+  chrome.runtime.sendMessage({
+    type: 'updateIcon',
+    status: 'found'
+  });
+  
+  let clickCount = 0;
+  
+  CONFIG.CHEST_SELECTORS.forEach((selector, index) => {
+    setTimeout(() => {
+      const chestElement = document.querySelector(selector);
+      if (chestElement && !chestElement.classList.contains('opened')) {
+        console.log(`📦 Click rương ${index + 1}:`, selector);
+        chestElement.click();
+        clickCount++;
+        
+        if (clickCount === 1) {
+          showNotification(`🗝️ Đã click rương ${index + 1}`, 'success');
+        }
+      } else {
+        console.log(`⚠️ Rương ${index + 1} đã mở hoặc không tìm thấy`);
+      }
+    }, index * 1000); // Delay 1 giây giữa mỗi click
+  });
+  
+  // Sau khi click xong, đợi 5 giây rồi kiểm tra lại countdown
+  setTimeout(() => {
+    console.log('🔄 Kiểm tra lại countdown sau khi click rương...');
+    checkCountdownAndClickChest();
+  }, CONFIG.CHEST_SELECTORS.length * 1000 + 5000);
+}
+
+// Hàm bắt đầu kiểm tra countdown với interval động
+function startCountdownChecker() {
+  const interval = getCheckInterval();
+  
+  console.log('🔄 Bắt đầu kiểm tra countdown...');
+  const modeText = isTestMode() ? 'TEST MODE - mỗi 30 giây' : 'mỗi 10 phút';
+  showNotification(`🤖 Extension đã bắt đầu kiểm tra countdown tự động ${modeText}`, 'info');
+  
+  // Kiểm tra ngay lập tức
+  setTimeout(() => {
+    checkCountdownAndClickChest();
+  }, 3000); // Đợi 3 giây để trang load hoàn toàn
+  
+  // Thiết lập interval động
+  const checkInterval = setInterval(() => {
+    // Kiểm tra xem tab có bị đóng không
+    if (document.hidden || !document.hasFocus()) {
+      console.log('📱 Tab không active, nhưng vẫn tiếp tục kiểm tra countdown...');
+    }
+    
+    // Vẫn tiếp tục kiểm tra ngay cả khi tab không active
+    checkCountdownAndClickChest();
+  }, interval);
+  
+  // Lưu interval ID để có thể clear sau này
+  window.countdownCheckerInterval = checkInterval;
+  
+  console.log(`⏰ Đã thiết lập kiểm tra tự động ${modeText} (hoạt động ngay cả khi tab không active)`);
+  
+  // Lắng nghe sự kiện visibility change để log trạng thái
+  document.addEventListener('visibilitychange', function() {
+    if (document.hidden) {
+      console.log('👁️ Tab đã bị ẩn, nhưng extension vẫn hoạt động trong nền');
+    } else {
+      console.log('👁️ Tab đã được hiển thị lại, extension tiếp tục hoạt động');
+    }
+  });
+}
+
+// Hàm hiển thị notification
+function showNotification(message, type = 'info', duration = CONFIG.NOTIFICATION_DURATION) {
+  console.log(`📢 ${type.toUpperCase()}: ${message}`);
+  
+  // Tạo notification element
   const notification = document.createElement('div');
   notification.style.cssText = `
     position: fixed;
     top: 20px;
     right: 20px;
+    z-index: 10000;
     padding: 15px 20px;
     border-radius: 8px;
-    font-size: 16px;
+    color: white;
     font-weight: bold;
-    z-index: 10000;
-    max-width: 400px;
+    font-size: 14px;
+    max-width: 300px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease-out;
   `;
   
-  // Styling theo type
-  if (type === 'success') {
-    notification.style.backgroundColor = '#4CAF50';
-    notification.style.color = 'white';
-  } else if (type === 'error') {
-    notification.style.backgroundColor = '#f44336';
-    notification.style.color = 'white';
-  } else {
-    notification.style.backgroundColor = '#2196F3';
-    notification.style.color = 'white';
-  }
+  // Màu sắc theo type
+  const colors = {
+    success: '#4CAF50',
+    error: '#f44336',
+    warning: '#ff9800',
+    info: '#2196F3'
+  };
   
+  notification.style.backgroundColor = colors[type] || colors.info;
   notification.textContent = message;
   
-  // Thêm vào body
+  // Thêm CSS animation
+  const style = document.createElement('style');
+  style.textContent = `
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideOut {
+      from { transform: translateX(0); opacity: 1; }
+      to { transform: translateX(100%); opacity: 0; }
+    }
+  `;
+  document.head.appendChild(style);
+  
   document.body.appendChild(notification);
   
-  // Tự động ẩn sau 5 giây
+  // Tự động ẩn sau duration
   setTimeout(() => {
-    notification.style.opacity = '0';
+    notification.style.animation = 'slideOut 0.3s ease-in';
     setTimeout(() => {
       if (notification.parentNode) {
         notification.parentNode.removeChild(notification);
       }
     }, 300);
-  }, 5000);
+  }, duration);
 }
 
-// Chạy khi DOM sẵn sàng
+// Test functions for debugging
+window.testFunctions = {
+  checkCountdown: checkCountdownAndClickChest,
+  clickChests: autoClickTreasureChests,
+  showNotification: showNotification,
+  getCurrentCountdown: () => {
+    const element = document.querySelector(CONFIG.COUNTDOWN_SELECTOR);
+    return element ? element.textContent.trim() : 'Not found';
+  },
+  simulateCountdownZero: () => {
+    const element = document.querySelector(CONFIG.COUNTDOWN_SELECTOR);
+    if (element) {
+      element.textContent = '00:00';
+      console.log('🧪 Simulated countdown = 00:00');
+      showNotification('🧪 Đã set countdown = 00:00 để test', 'warning');
+    }
+  }
+};
+
+// Lắng nghe message từ background hoặc popup
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+  console.log('📨 Message received in content script:', message);
+  
+  try {
+    switch(message.type) {
+      case 'ping':
+        console.log('🏓 Ping received from popup');
+        sendResponse({status: 'pong', ready: true});
+        break;
+        
+      case 'pageReady':
+        console.log('📄 Page ready signal received');
+        sendResponse({status: 'Page ready acknowledged'});
+        break;
+        
+      case 'manualCheck':
+        console.log('🔍 Manual check triggered');
+        checkCountdownAndClickChest();
+        sendResponse({status: 'Check completed'});
+        break;
+        
+      case 'enableTestMode':
+        localStorage.setItem('phucLoiDuong_testMode', 'true');
+        console.log('🧪 Test Mode ENABLED via message');
+        showNotification('🧪 Test Mode ENABLED - Reload trang để áp dụng', 'warning');
+        sendResponse({status: 'Test mode enabled', isTestMode: true});
+        break;
+        
+      case 'disableTestMode':
+        localStorage.removeItem('phucLoiDuong_testMode');
+        console.log('🏭 Production Mode ENABLED via message');
+        showNotification('🏭 Production Mode - Reload trang để áp dụng', 'info');
+        sendResponse({status: 'Production mode enabled', isTestMode: false});
+        break;
+        
+      case 'getTestModeStatus':
+        const currentTestMode = isTestMode();
+        console.log('📊 Test mode status requested:', currentTestMode);
+        sendResponse({isTestMode: currentTestMode, status: 'Status retrieved'});
+        break;
+        
+      case 'simulateCountdown':
+        const countdownElement = document.querySelector('#countdown-timer');
+        if (countdownElement) {
+          countdownElement.textContent = '00:00';
+          console.log('🧪 Simulated countdown = 00:00');
+          showNotification('🧪 Đã set countdown = 00:00 để test', 'warning');
+          sendResponse({status: 'Countdown simulated successfully'});
+        } else {
+          console.log('❌ Countdown element not found');
+          sendResponse({status: 'Countdown element not found', error: true});
+        }
+        break;
+        
+      case 'clickAllChests':
+        console.log('📦 Manual chest click triggered');
+        autoClickTreasureChests();
+        sendResponse({status: 'All chests clicked'});
+        break;
+        
+      default:
+        console.log('❓ Unknown message type:', message.type);
+        sendResponse({status: 'Unknown message type', error: true});
+    }
+  } catch (error) {
+    console.error('❌ Error handling message:', error);
+    sendResponse({status: 'Error occurred', error: error.message});
+  }
+  
+  return true; // Keep message channel open for async response
+});
+
+// Khởi động khi DOM ready
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', autoAttendanceOnLoad);
 } else {
   autoAttendanceOnLoad();
 }
 
-// Lắng nghe sự kiện auto-click rương từ background script
-window.addEventListener('autoClickTreasureChests', () => {
-  console.log('🎁 Nhận được lệnh auto-click rương từ background script');
-  setTimeout(() => {
-    const result = autoClickTreasureChests();
-    if (result) {
-      console.log('✅ ' + result);
-      showNotification('✅ ' + result, 'success');
-    } else {
-      console.log('❌ Không tìm thấy rương nào để mở');
-      showNotification('❌ Không tìm thấy rương nào để mở trên trang này', 'error');
-    }
-  }, 1000);
-});
-
-// Hàm force click element với nhiều phương pháp
-function forceClickElement(element) {
-    console.log('🎯 Bắt đầu force click element:', element);
-    let success = false;
-    
-    // Phương pháp 1: Click trực tiếp
-    try {
-        element.click();
-        console.log('✅ Method 1: Direct click - SUCCESS');
-        success = true;
-    } catch (e) {
-        console.log('❌ Method 1: Direct click - FAILED:', e);
-    }
-    
-    // Phương pháp 2: MouseEvent với tọa độ
-    try {
-        const rect = element.getBoundingClientRect();
-        const event = new MouseEvent('click', {
-            view: window,
-            bubbles: true,
-            cancelable: true,
-            clientX: rect.left + rect.width / 2,
-            clientY: rect.top + rect.height / 2
-        });
-        element.dispatchEvent(event);
-        console.log('✅ Method 2: MouseEvent with coordinates - SUCCESS');
-        success = true;
-    } catch (e) {
-        console.log('❌ Method 2: MouseEvent - FAILED:', e);
-    }
-    
-    // Phương pháp 3: Mouse event sequence
-    try {
-        const rect = element.getBoundingClientRect();
-        const x = rect.left + rect.width / 2;
-        const y = rect.top + rect.height / 2;
-        
-        ['mousedown', 'mouseup', 'click'].forEach(eventType => {
-            const event = new MouseEvent(eventType, {
-                view: window,
-                bubbles: true,
-                cancelable: true,
-                clientX: x,
-                clientY: y
-            });
-            element.dispatchEvent(event);
-        });
-        console.log('✅ Method 3: Mouse sequence - SUCCESS');
-        success = true;
-    } catch (e) {
-        console.log('❌ Method 3: Mouse sequence - FAILED:', e);
-    }
-    
-    // Phương pháp 4: Trigger onclick nếu có
-    try {
-        if (element.onclick && typeof element.onclick === 'function') {
-            element.onclick();
-            console.log('✅ Method 4: Trigger onclick - SUCCESS');
-            success = true;
-        }
-    } catch (e) {
-        console.log('❌ Method 4: Trigger onclick - FAILED:', e);
-    }
-    
-    return success;
-}
-
-// Hàm tự động click rương phúc lợi theo thứ tự
-function autoClickTreasureChests() {
-    console.log('🎁 Bắt đầu tìm và click rương phúc lợi theo thứ tự...');
-    
-    // Thứ tự rương phải mở: Phàm Giới -> Thiên Cơ -> Địa Nguyên -> Chí Tôn
-    const chestOrder = [
-        { name: 'Phàm Giới', closeImage: 'pham-gioi-close.png', openImage: 'pham-gioi-open.png' },
-        { name: 'Thiên Cơ', closeImage: 'thien-co-close.png', openImage: 'thien-co-open.png' },
-        { name: 'Địa Nguyên', closeImage: 'dia-nguyen-close.png', openImage: 'dia-nguyen-open.png' },
-        { name: 'Chí Tôn', closeImage: 'chi-ton-close.png', openImage: 'chi-ton-open.png' }
-    ];
-    
-    let clickedChests = [];
-    
-    // Tìm tất cả các image elements
-    const allImages = document.querySelectorAll('img');
-    console.log(`📊 Tìm thấy ${allImages.length} image elements`);
-    
-    // Duyệt qua từng rương theo thứ tự
-    for (const chest of chestOrder) {
-        console.log(`🔍 Đang tìm rương ${chest.name}...`);
-        
-        // Tìm rương chưa mở (có ảnh -close.png)
-        for (const img of allImages) {
-            const imgSrc = img.src || '';
-            const imgAlt = img.alt || '';
-            const imgTitle = img.title || '';
-            
-            // Kiểm tra xem có phải rương chưa mở không
-            if (imgSrc.includes(chest.closeImage)) {
-                console.log(`✅ Tìm thấy rương ${chest.name} chưa mở:`, imgSrc);
-                
-                // Kiểm tra element có thể click được không
-                if (img.offsetParent === null) {
-                    console.log('❌ Rương bị ẩn, bỏ qua');
-                    continue;
-                }
-                
-                // Scroll đến rương
-                img.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                
-                // Click rương
-                setTimeout(() => {
-                    const success = forceClickElement(img);
-                    if (success) {
-                        console.log(`✅ Đã click rương ${chest.name} thành công`);
-                        clickedChests.push(chest.name);
-                        showNotification(`🎁 Đã mở rương ${chest.name}!`, 'success');
-                    } else {
-                        console.log(`❌ Không thể click rương ${chest.name}`);
-                    }
-                }, 500);
-                
-                // Chỉ click 1 rương mỗi lần, sau đó break để chuyển sang rương tiếp theo
-                break;
-            }
-        }
-        
-        // Thêm delay giữa các lần click rương
-        if (clickedChests.length > 0) {
-            break; // Chỉ click 1 rương mỗi lần gọi hàm
-        }
-    }
-    
-    if (clickedChests.length > 0) {
-        const message = `Đã click ${clickedChests.length} rương: ${clickedChests.join(', ')}`;
-        
-        // Nếu đã click được rương, tiếp tục tìm rương tiếp theo sau 2 giây
-        setTimeout(() => {
-            const nextResult = autoClickTreasureChests();
-            if (!nextResult) {
-                console.log('🎉 Đã hoàn thành click tất cả rương có thể mở');
-                showNotification('🎉 Đã hoàn thành mở rương Phúc Lợi Đường!', 'success');
-            }
-        }, 2000);
-        
-        return message;
-    } else {
-        // Kiểm tra xem có rương nào đã mở chưa
-        let openedChests = [];
-        for (const chest of chestOrder) {
-            for (const img of allImages) {
-                const imgSrc = img.src || '';
-                if (imgSrc.includes(chest.openImage)) {
-                    openedChests.push(chest.name);
-                    break;
-                }
-            }
-        }
-        
-        if (openedChests.length > 0) {
-            console.log(`📋 Các rương đã mở: ${openedChests.join(', ')}`);
-            return `Tất cả rương có thể mở đã được mở. Rương đã mở: ${openedChests.join(', ')}`;
-        } else {
-            console.log('❌ Không tìm thấy rương nào để mở');
-            return null;
-        }
-    }
-}
+console.log('✅ Content script initialized');
+console.log('🧪 Test Mode Commands:');
+console.log('  - enableTestMode()     // Enable 30s interval');
+console.log('  - disableTestMode()    // Enable 10min interval');
+console.log('  - testFunctions.*      // Various test functions');

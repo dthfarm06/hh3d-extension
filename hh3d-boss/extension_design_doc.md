@@ -13,7 +13,7 @@ Tự động hỗ trợ người chơi game Hoang Vực đánh boss theo luồng
 +----------------+        +-----------------+        +------------------+
        ^                                                        |
        |                                                        |
-       +------------> DOM game page (hoathinh3d.mx) <-----------+
+       +------------> DOM game page (hoathinh3d.lol) <-----------+
 ```
 
 ### 1.3 Các module chính

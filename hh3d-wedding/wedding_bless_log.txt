@@ -46,3 +46,22 @@
 [2025-09-08 19:50:15] Advanced to next room id: 992
 [2025-09-08 19:50:18] Room 992: status=404 response={"code": "room_not_found", "message": "Không tìm thấy phòng cưới này!", "data": {"status": 404}}
 [2025-09-08 19:50:29] Watcher stopped by user (Ctrl+C).
+[2025-09-10 14:36:32] Watcher started. Checking every 10 minutes when room does NOT exist.
+[2025-09-10 14:36:34] Room 996: status=429 response={"code": "pending_blessing", "message": "Đạo hữu đã gửi lời chúc cho phòng cưới này rồi, không thể gửi thêm!", "data": {"status": 429}}
+[2025-09-10 14:36:34] Room 996 already blessed. Advancing to next room.
+[2025-09-10 14:36:34] Advanced to next room id: 997
+[2025-09-10 14:36:35] Room 997: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:35] Advanced to next room id: 998
+[2025-09-10 14:36:37] Room 998: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:37] Advanced to next room id: 999
+[2025-09-10 14:36:39] Room 999: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:39] Advanced to next room id: 1000
+[2025-09-10 14:36:40] Room 1000: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:40] Advanced to next room id: 1001
+[2025-09-10 14:36:42] Room 1001: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:42] Advanced to next room id: 1002
+[2025-09-10 14:36:44] Room 1002: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:44] Advanced to next room id: 1003
+[2025-09-10 14:36:46] Room 1003: status=200 response={"success": true, "message": "Lời chúc đã được gửi thành công, cảm tạ đạo hữu!"}
+[2025-09-10 14:36:46] Advanced to next room id: 1004
+[2025-09-10 14:36:47] Room 1004: status=404 response={"code": "room_not_found", "message": "Không tìm thấy phòng cưới này!", "data": {"status": 404}}

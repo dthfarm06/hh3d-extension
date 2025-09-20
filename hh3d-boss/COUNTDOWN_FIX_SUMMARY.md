@@ -83,7 +83,7 @@ node test-countdown.js # Test parsing
 ## ✅ Status: READY FOR PRODUCTION
 
 Extension hiện tại có thể:
-- ✅ Detect URL pattern `https://hoathinh3d.mx/hoang-vuc?t=xxxxx`
+- ✅ Detect URL pattern `https://hoathinh3d.lol/hoang-vuc?t=xxxxx`
 - ✅ Auto-activate khi phát hiện target URL
 - ✅ Parse countdown format `"Chờ X phút Y giây"` correctly
 - ✅ Monitor game state với enhanced element detection

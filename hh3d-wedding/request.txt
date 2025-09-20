@@ -1,11 +1,11 @@
-curl 'https://hoathinh3d.mx/wp-json/hh3d/v1/action' \
+curl 'https://hoathinh3d.lol/wp-json/hh3d/v1/action' \
   -H 'accept: */*' \
-  -H 'accept-language: en-GB,en-US;q=0.9,en;q=0.8' \
+  -H 'accept-language: en,en-US;q=0.9' \
   -H 'content-type: application/json' \
-  -b '_gid=GA1.2.1814698751.1757298415; UGVyc2lzdFN0b3JhZ2U=%7B%7D; wordpress_logged_in_a99e2a311315d4bf9ca6fd41d69c614b=thiendaobatnhan%7C1758508026%7Cnj6R2aSIPTiAmCGslowHiktKHynyxKQiWm5kVyzzVts%7C03c7c98294a0022b31efb490cb44bb03ccf9b0243b9bf401956904683c6a9ebf; fakesessid=da69067c2309990e61d110d09e320fa1; wpdiscuz_nonce_a99e2a311315d4bf9ca6fd41d69c614b=b6445dcd32; WPSESSID_4b5395d62a97818c5a293322494473fd=e9efru5ilqc5gadfvp4es4hdmi; _ga_TM9F61SJFR=GS2.1.s1757327584$o6$g1$t1757327632$j12$l0$h0; _ga=GA1.1.315801336.1757298415; halim_recent_posts=%5B734812%2C729914%2C640475%2C786325%2C671222%2C683033%2C657355%2C2074%2C443243%2C679034%2C673620%2C409053%2C790377%2C220236%2C622123%2C642450%5D' \
-  -H 'origin: https://hoathinh3d.mx' \
+  -b 'UGVyc2lzdFN0b3JhZ2U=%7B%7D; _gid=GA1.2.1837092383.1757292455; __PPU_puid=16770911529225167931; wordpress_test_cookie=WP%20Cookie%20check; wordpress_logged_in_a99e2a311315d4bf9ca6fd41d69c614b=huandt%7C1758699147%7CiUrjvTzGLaPGpsPHUMEvn1Q3gwnbLiG9dIRdx6LJzRv%7Ce51a6abc29c03c68bc57a7f14c5dc221132e95f6360e982e84bb453efc233e91; fakesessid=a7ce7a981d3a07e9dcf98993ba40a200; WPSESSID_4b5395d62a97818c5a293322494473fd=cc4i7h8i0dtfhps1uch1kp08k8; wpdiscuz_nonce_a99e2a311315d4bf9ca6fd41d69c614b=5de64c9af6; _ga_TM9F61SJFR=GS2.1.s1757489487$o23$g1$t1757489608$j59$l0$h0; _ga=GA1.2.1433508746.1757292455; halim_recent_posts=%5B734812%2C729914%2C642450%2C220236%2C622123%2C683033%2C657355%2C2080%2C679034%2C673620%2C640475%2C671222%2C409053%2C786325%2C790377%2C716280%2C60534%5D' \
+  -H 'origin: https://hoathinh3d.lol' \
   -H 'priority: u=1, i' \
-  -H 'referer: https://hoathinh3d.mx/phong-cuoi?id=983' \
+  -H 'referer: https://hoathinh3d.lol/phong-cuoi?id=996' \
   -H 'sec-ch-ua: "Chromium";v="140", "Not=A?Brand";v="24", "Google Chrome";v="140"' \
   -H 'sec-ch-ua-mobile: ?0' \
   -H 'sec-ch-ua-platform: "Windows"' \
@@ -13,5 +13,5 @@ curl 'https://hoathinh3d.mx/wp-json/hh3d/v1/action' \
   -H 'sec-fetch-mode: cors' \
   -H 'sec-fetch-site: same-origin' \
   -H 'user-agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' \
-  -H 'x-wp-nonce: f2e24bf5b7' \
-  --data-raw $'{"action":"hh3d_add_blessing","wedding_room_id":983,"message":"🌸 Duyên khởi từ tâm, đạo hợp bởi ý\u0021 Chúc hai vị đạo hữu đồng hành bất diệt, như gió xuân thổi mãi, như sóng biếc vỗ hoài\u0021 🌊"}'
+  -H 'x-wp-nonce: a0fd365680' \
+  --data-raw $'{"action":"hh3d_add_blessing","wedding_room_id":996,"message":"🌠 Thiên duyên vạn kiếp, hội ngộ giữa hồng trần\u0021 Nguyện hai vị đạo hữu đồng tâm tu luyện, phi thăng cửu thiên, trường tồn cùng nhật nguyệt\u0021 ✨"}'

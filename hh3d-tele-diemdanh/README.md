@@ -5,7 +5,7 @@ This project is a Chrome extension that provides a popup with a button labeled "
 ## Features
 
 - Popup with a "TẾ LỄ" button.
-- Opens the URL: [https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon?t=af075](https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon?t=af075).
+- Opens the URL: [https://hoathinh3d.lol/danh-sach-thanh-vien-tong-mon?t=af075](https://hoathinh3d.lol/danh-sach-thanh-vien-tong-mon?t=af075).
 - Searches for the "Tế Lễ" button on the loaded page and simulates a click.
 - Displays the result or error in the popup.
 - Saves the last clicked state to maintain the status across sessions.

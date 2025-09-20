@@ -86,7 +86,7 @@ class HH3DPopup {
 
     // ========== TẾ LỄ & ĐIỂM DANH HANDLERS ==========
     async handleTeLe() {
-        const url = "https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon?t=af075";
+        const url = "https://hoathinh3d.lol/danh-sach-thanh-vien-tong-mon?t=af075";
         this.setResult("Đang xử lý Tế Lễ...", "warning");
         
         try {
@@ -102,7 +102,7 @@ class HH3DPopup {
     }
 
     async handleDiemDanh() {
-        const url = "https://hoathinh3d.mx/diem-danh?t=223e4";
+        const url = "https://hoathinh3d.lol/diem-danh?t=223e4";
         this.setResult("Đang xử lý Điểm Danh...", "warning");
         
         try {
@@ -185,7 +185,7 @@ class HH3DPopup {
             const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
             if (tab?.id && tab.url) {
                 // Only send to relevant pages
-                const isRelevantPage = tab.url.includes('hoathinh3d.mx') || 
+                const isRelevantPage = tab.url.includes('hoathinh3d.lol') || 
                                      tab.url.includes('mock-vandap.html') ||
                                      tab.url.includes('test.html');
                 

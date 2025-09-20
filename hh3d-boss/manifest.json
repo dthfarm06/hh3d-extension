@@ -12,7 +12,7 @@
     "scripting"
   ],
   "host_permissions": [
-    "https://hoathinh3d.mx/*",
+    "https://hoathinh3d.lol/*",
     "file://*/*"
   ],
   "background": {
@@ -20,7 +20,7 @@
   },
   "content_scripts": [{
     "matches": [
-      "https://hoathinh3d.mx/hoang-vuc*",
+      "https://hoathinh3d.lol/hoang-vuc*",
       "file://*/*mock-bicanh.html*",
       "file://*/*mock-boss.html*"
     ],

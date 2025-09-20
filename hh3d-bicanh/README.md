@@ -40,7 +40,7 @@ Hoặc sử dụng icon SVG có sẵn trong folder.
 3. Bật extension và xem countdown
 
 #### PROD MODE (Website):
-1. Vào `https://hoathinh3d.mx/bi-canh-tong-mon` (có thể có query parameters như `?t=d3b93`)
+1. Vào `https://hoathinh3d.lol/bi-canh-tong-mon` (có thể có query parameters như `?t=d3b93`)
 2. Click icon extension → Popup sẽ hiện "Mode: PROD"  
 3. Bật extension và để chạy tự động
 
@@ -76,7 +76,7 @@ Khi bật extension:
 - **Tính năng**: Đầy đủ như PROD mode
 
 ### PROD MODE  
-- **URL**: `https://hoathinh3d.mx/bi-canh-tong-mon*` (bao gồm query parameters như `?t=d3b93`)
+- **URL**: `https://hoathinh3d.lol/bi-canh-tong-mon*` (bao gồm query parameters như `?t=d3b93`)
 - **Mục đích**: Sử dụng thực tế trên game
 - **Tính năng**: Full automation
 

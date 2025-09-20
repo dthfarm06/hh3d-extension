@@ -14,7 +14,7 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://hoathinh3d.mx/van-dap-tong-mon*", "file://*mock-vandap.html*"],
+      "matches": ["*://hoathinh3d.lol/van-dap-tong-mon*", "file://*mock-vandap.html*"],
       "js": ["content.js"],
       "run_at": "document_idle"
     }

@@ -2,7 +2,7 @@
 
 ## 📋 Tóm tắt
 
-Đã **thành công** cập nhật extension để tự động phát hiện và kích hoạt khi mở tab có URL pattern `https://hoathinh3d.mx/hoang-vuc?t=xxxxx`.
+Đã **thành công** cập nhật extension để tự động phát hiện và kích hoạt khi mở tab có URL pattern `https://hoathinh3d.lol/hoang-vuc?t=xxxxx`.
 
 ## 🔧 Các thay đổi đã thực hiện
 
@@ -70,23 +70,23 @@
 ```
 
 ### Valid URLs:
-- `https://hoathinh3d.mx/hoang-vuc?t=123` ✅
-- `https://hoathinh3d.mx/hoang-vuc?t=999999` ✅
-- `https://hoathinh3d.mx/hoang-vuc?t=1&other=param` ✅
+- `https://hoathinh3d.lol/hoang-vuc?t=123` ✅
+- `https://hoathinh3d.lol/hoang-vuc?t=999999` ✅
+- `https://hoathinh3d.lol/hoang-vuc?t=1&other=param` ✅
 
 ### Invalid URLs:
-- `https://hoathinh3d.mx/hoang-vuc` ❌ (no ?t=)
-- `https://hoathinh3d.mx/hoang-vuc?t=` ❌ (no number)
-- `https://hoathinh3d.mx/hoang-vuc?t=abc` ❌ (not number)
+- `https://hoathinh3d.lol/hoang-vuc` ❌ (no ?t=)
+- `https://hoathinh3d.lol/hoang-vuc?t=` ❌ (no number)
+- `https://hoathinh3d.lol/hoang-vuc?t=abc` ❌ (not number)
 
 ## 🐛 Debug Features
 
 ### Console Log Pattern:
 ```
-[Boss Helper] Target URL detected in tab 123: https://hoathinh3d.mx/hoang-vuc?t=456
+[Boss Helper] Target URL detected in tab 123: https://hoathinh3d.lol/hoang-vuc?t=456
 [Boss Helper] Extension đã phát hiện game và tự động kích hoạt!
 [Boss Helper] Content script activated successfully in tab 123
-[Boss Helper] Auto-activation triggered for URL: https://hoathinh3d.mx/hoang-vuc?t=456
+[Boss Helper] Auto-activation triggered for URL: https://hoathinh3d.lol/hoang-vuc?t=456
 [Boss Helper] Boss monitor auto-started successfully!
 ```
 
@@ -99,7 +99,7 @@
 
 ### Quick Test:
 1. Load extension trong Chrome (`chrome://extensions/`)
-2. Navigate to `https://hoathinh3d.mx/hoang-vuc?t=123`
+2. Navigate to `https://hoathinh3d.lol/hoang-vuc?t=123`
 3. Check console logs và notification
 
 ### Comprehensive Test:
@@ -111,7 +111,7 @@
 
 Extension đã sẵn sàng để:
 - Load vào Chrome/Edge developer mode
-- Test với actual hoathinh3d.mx URLs  
+- Test với actual hoathinh3d.lol URLs  
 - Deploy to production environment
 
 Tất cả features đã được implement với full logging và error handling.

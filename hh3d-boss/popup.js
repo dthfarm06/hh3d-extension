@@ -22,7 +22,7 @@ class PopupController {
     if (!url || typeof url !== 'string') {
       return false;
     }
-    return url.includes('hoathinh3d.mx/hoang-vuc') || 
+    return url.includes('hoathinh3d.lol/hoang-vuc') || 
            url.includes('mock-bicanh.html') ||
            url.includes('mock-boss.html');
   }
@@ -32,7 +32,7 @@ class PopupController {
     // First try the standard URL patterns
     let tabs = await chrome.tabs.query({ 
       url: [
-        'https://hoathinh3d.mx/hoang-vuc*',
+        'https://hoathinh3d.lol/hoang-vuc*',
         'file://*/*mock-bicanh.html*',
         'file://*/*mock-boss.html*'
       ]

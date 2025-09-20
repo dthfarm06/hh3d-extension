@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHÚC LỢI ĐƯỜNG Test</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <h2>🎁 PHÚC LỢI ĐƯỜNG</h2>
+        <div class="status-section">
+            <div id="status-display">Đang kiểm tra...</div>
+        </div>
+        
+        <div class="controls-section">
+            <button id="check-status-btn" class="btn btn-primary">
+                <span class="icon">🔍</span>
+                KIỂM TRA TRẠNG THÁI
+            </button>
+            
+            <button id="manual-check-btn" class="btn btn-secondary">
+                <span class="icon">⚡</span>
+                KIỂM TRA NGAY
+            </button>
+        </div>
+
+        <!-- Test Mode Section -->
+        <div class="test-section">
+            <h3>🧪 Test Mode</h3>
+            <div class="test-mode-status">
+                <span id="test-mode-indicator">Đang kiểm tra...</span>
+            </div>
+            
+            <div class="test-controls">
+                <button id="enable-test-btn" class="btn btn-test">
+                    <span class="icon">🧪</span>
+                    BẬT TEST MODE (30s)
+                </button>
+                
+                <button id="disable-test-btn" class="btn btn-production">
+                    <span class="icon">🏭</span>
+                    TẮT TEST MODE (10min)
+                </button>
+            </div>
+
+            <div class="test-functions">
+                <h4>🔧 Test Functions</h4>
+                <button id="simulate-countdown-btn" class="btn btn-warning">
+                    <span class="icon">⏰</span>
+                    GIẢ LẬP COUNTDOWN = 00:00
+                </button>
+                
+                <button id="click-chests-btn" class="btn btn-warning">
+                    <span class="icon">📦</span>
+                    CLICK TẤT CẢ RƯƠNG
+                </button>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <p class="info-text">
+                🤖 Extension tự động kiểm tra countdown và click rương khi = 00:00
+            </p>
+            <p class="info-text">
+                🧪 Test Mode: Kiểm tra mỗi 30 giây thay vì 10 phút
+            </p>
+            <p class="info-text">
+                📱 Hoạt động ngay cả khi tab không active
+            </p>
+        </div>
+    </div>
+
+    <script src="popup_test.js"></script>
+</body>
+</html>

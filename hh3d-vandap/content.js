@@ -79,8 +79,8 @@ class VanDapHelper {
         } else {
             // Kiểm tra nhiều pattern URL khác nhau
             const vanDapPatterns = [
-                'hoathinh3d.mx/van-dap-tong-mon',
-                'hoathinh3d.mx/van-dap',
+                'hoathinh3d.lol/van-dap-tong-mon',
+                'hoathinh3d.lol/van-dap',
                 '/van-dap-tong-mon',
                 '/van-dap'
             ];
@@ -313,12 +313,29 @@ class VanDapHelper {
                     
                     for (let element of elements) {
                         const text = element.textContent.trim();
-                        // Kiểm tra text có chứa dấu ? và đủ dài để là câu hỏi
-                        if (text && text.includes('?') && text.length > 10 && text.length < 500) {
+                        
+                        // Ưu tiên selector #question (chính xác nhất)
+                        if (selector === '#question' && text && text.length > 5) {
                             questionText = text;
                             foundElement = element;
-                            console.log(`[VanDap Helper] Found question with selector "${selector}":`, questionText);
+                            this.log('info', `Found question with primary selector "${selector}": "${questionText}"`);
                             break;
+                        }
+                        
+                        // Cho các selector khác, kiểm tra text có chứa dấu ? HOẶC đủ dài và có vẻ như câu hỏi
+                        if (text && text.length > 10 && text.length < 500) {
+                            const hasQuestionMark = text.includes('?');
+                            const looksLikeQuestion = text.includes('ai') || text.includes('gì') || text.includes('như thế nào') ||
+                                                    text.includes('bao nhiêu') || text.includes('ở đâu') || text.includes('khi nào') ||
+                                                    text.includes('tại sao') || text.includes('có phải') || text.includes('trong phim') ||
+                                                    text.includes('của') || text.includes('là');
+                            
+                            if (hasQuestionMark || looksLikeQuestion) {
+                                questionText = text;
+                                foundElement = element;
+                                this.log('info', `Found question with selector "${selector}": "${questionText}"`);
+                                break;
+                            }
                         }
                     }
                     
@@ -329,15 +346,37 @@ class VanDapHelper {
             }
         }
         
-        // Debug: Log tất cả elements có chứa dấu ?
+        // Debug: Log tất cả elements có chứa dấu ? hoặc có vẻ như câu hỏi
         if (!questionText) {
             console.log('[VanDap Helper] No question found, debugging...');
+            
+            // Kiểm tra element #question trước
+            const questionElement = document.querySelector('#question');
+            if (questionElement) {
+                console.log('[VanDap Helper] Found #question element:', {
+                    text: questionElement.textContent.trim(),
+                    display: getComputedStyle(questionElement).display,
+                    visibility: getComputedStyle(questionElement).visibility
+                });
+            } else {
+                console.log('[VanDap Helper] No #question element found');
+            }
+            
+            // Log các elements có chứa từ khóa câu hỏi
             const allElements = document.querySelectorAll('*');
-            const elementsWithQuestion = Array.from(allElements)
-                .filter(el => el.textContent.includes('?') && el.textContent.trim().length > 5)
+            const questionLikeElements = Array.from(allElements)
+                .filter(el => {
+                    const text = el.textContent.trim();
+                    return text.length > 10 && (
+                        text.includes('?') || 
+                        text.includes('ai') || text.includes('gì') || 
+                        text.includes('trong phim') || text.includes('của') ||
+                        text.includes('Lý Trường Thọ') || text.includes('Sư Phụ')
+                    );
+                })
                 .slice(0, 10); // Chỉ log 10 elements đầu
                 
-            console.log('[VanDap Helper] Elements containing "?":', elementsWithQuestion.map(el => ({
+            console.log('[VanDap Helper] Question-like elements:', questionLikeElements.map(el => ({
                 tag: el.tagName,
                 class: el.className,
                 id: el.id,
@@ -842,6 +881,11 @@ class VanDapHelper {
 
 // Dữ liệu câu hỏi và đáp án (giữ nguyên từ file cũ)
 const questionData = [
+    {
+        "stt": 1,
+        "cau_hoi": "Hàn Lập trong Phàm Nhân Tu Tiên gia nhập môn phái nào đầu tiên ?",
+        "dap_an": "Thất Huyền Môn"
+    },
     {
         "stt": 2,
         "cau_hoi": "Ai là huynh đệ và cũng là người thầy mà Vương Lâm trong Tiên Nghịch kính trọng nhất ?",

@@ -392,7 +392,7 @@ async function handleRefreshStatus() {
     
     // Check if we're on mining page
     const currentTab = await getCurrentTab();
-    const isMiningPage = currentTab && currentTab.url && currentTab.url.includes('hoathinh3d.mx/khoang-mach');
+    const isMiningPage = currentTab && currentTab.url && currentTab.url.includes('hoathinh3d.lol/khoang-mach');
     
     if (!isMiningPage) {
       showToast('⚠️ Không ở trang khoáng mạch', 'warning');
@@ -421,7 +421,7 @@ async function handleForceActivate() {
     // Get current tab
     const currentTab = await getCurrentTab();
     
-    if (!currentTab || !currentTab.url.includes('hoathinh3d.mx/khoang-mach')) {
+    if (!currentTab || !currentTab.url.includes('hoathinh3d.lol/khoang-mach')) {
       showToast('❌ Vui lòng mở trang khoáng mạch trước', 'error');
       return;
     }
@@ -516,10 +516,10 @@ async function handleSaveSettings() {
 // Handle open mining page
 async function handleOpenMiningPage() {
   try {
-    const url = 'https://hoathinh3d.mx/khoang-mach?t=ab487';
+    const url = 'https://hoathinh3d.lol/khoang-mach?t=ab487';
     
     // Try to find existing tab first
-    const tabs = await chrome.tabs.query({ url: 'https://hoathinh3d.mx/khoang-mach?t=ab487' });
+    const tabs = await chrome.tabs.query({ url: 'https://hoathinh3d.lol/khoang-mach?t=ab487' });
     
     if (tabs.length > 0) {
       // Switch to existing tab

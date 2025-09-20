@@ -12,7 +12,7 @@ const CONFIG = {
     
     // URLs for production (real website)
     PROD_URLS: {
-        PHUC_LOI_DUONG: 'https://hoathinh3d.mx/phuc-loi-duong'
+        PHUC_LOI_DUONG: 'https://hoathinh3d.lol/phuc-loi-duong'
     },
     
     // Helper functions
@@ -24,9 +24,9 @@ const CONFIG = {
     isPhucLoiDuongPage(url) {
         if (this.TEST_MODE) {
             return url.includes('mock-phucloiuong.html') || 
-                   url.includes('hoathinh3d.mx/phuc-loi-duong');
+                   url.includes('hoathinh3d.lol/phuc-loi-duong');
         } else {
-            return url.includes('hoathinh3d.mx/phuc-loi-duong');
+            return url.includes('hoathinh3d.lol/phuc-loi-duong');
         }
     }
 };

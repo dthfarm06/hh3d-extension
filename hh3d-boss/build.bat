@@ -91,7 +91,7 @@ echo 5. Extension will be loaded and ready to use!
 echo.
 echo 🎯 AUTO URL DETECTION TEST:
 echo.
-echo 1. Navigate to: https://hoathinh3d.mx/hoang-vuc?t=123
+echo 1. Navigate to: https://hoathinh3d.lol/hoang-vuc?t=123
 echo 2. Check Chrome DevTools Console for logs
 echo 3. Extension should auto-activate and show notification
 echo.
