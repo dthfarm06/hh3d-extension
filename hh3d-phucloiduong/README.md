@@ -1,149 +1,146 @@
-# PHÚC LỢI ĐƯỜNG Extension
+# HH3D Auto Chest Opener Extension
 
-Chrome Extension tự động hóa chức năng Phúc Lợi Đường cho game hoathinh3d.gg
+Chrome Extension tự động mở rương trong game HH3D theo thứ tự ưu tiên.
 
-## 🎁 Tính năng
+## Tính năng
 
-- **Tự động mở rương Phúc Lợi Đường** theo thứ tự: Phàm Giới → Thiên Cơ → Địa Nguyên → Chí Tôn
-- **Chu trình tự động**: Chạy 4 chu trình, mỗi chu trình 30 phút
-- **Đếm ngược thời gian**: Hiển thị thời gian còn lại của mỗi chu trình
-- **Khôi phục trạng thái**: Tự động khôi phục trạng thái khi đóng/mở extension
-- **Test Mode**: Hỗ trợ test với file local
+- ✅ Chỉ hoạt động khi URL được chỉ định đang mở (tab có thể inactive)
+- ✅ Tự động tìm và click vào các rương theo thứ tự ưu tiên:
+  1. **Phàm Giới** (`pham-gioi-closed.png`) → Đợi 10 phút → Tiếp tục
+  2. **Thiên Cơ** (`thien-co-closed.png`) → Đợi 10 phút → Tiếp tục  
+  3. **Địa Nguyên** (`dia-nguyen-closed.png`) → Đợi 10 phút → Tiếp tục
+  4. **Chí Tôn** (`chi-ton-closed.png`) → Kết thúc
+- ✅ Nút "Chạy ngay" để bỏ qua thời gian chờ
+- ✅ Giao diện trực quan hiển thị trạng thái và thời gian còn lại
+- ✅ Lưu trạng thái khi restart browser
 
-## 🚀 Cài đặt
+## Cài đặt
 
-1. Mở Chrome và vào `chrome://extensions/`
-2. Bật **Developer mode** ở góc trên bên phải
-3. Click **Load unpacked**
-4. Chọn thư mục `hh3d-phucloiduong`
-5. Extension sẽ xuất hiện trong thanh công cụ Chrome
+### Bước 1: Chuẩn bị Extension
+1. Tải về hoặc clone thư mục extension này
+2. Đảm bảo có đầy đủ các file:
+   - `manifest.json`
+   - `popup.html`
+   - `popup.js`
+   - `background.js`
+   - `content.js`
+   - Thư mục `images/` với các icon
 
-## 📱 Sử dụng
+### Bước 2: Load Extension vào Chrome
+1. Mở Chrome và gõ `chrome://extensions/`
+2. Bật **Developer mode** (góc trên bên phải)
+3. Click **"Load unpacked"**
+4. Chọn thư mục chứa extension
+5. Extension sẽ xuất hiện trong danh sách
 
-### Cách 1: Tự động
-1. Mở trang https://hoathinh3d.gg/phuc-loi-duong
-2. Extension sẽ tự động mở rương theo thứ tự
+### Bước 3: Cấu hình
+1. Click vào icon extension trên thanh công cụ
+2. Nhập URL của trang web game (ví dụ: `https://example.com`)
+3. Click **"Bắt đầu"**
 
-### Cách 2: Thủ công  
-1. Click vào icon extension trên thanh Chrome
-2. Click nút **PHÚC LỢI ĐƯỜNG**
-3. Extension sẽ:
-   - Mở trang Phúc Lợi Đường
-   - Tự động click rương theo thứ tự
-   - Chạy 4 chu trình, mỗi chu trình 30 phút
-   - Hiển thị đếm ngược thời gian
+## Sử dụng
 
-## ⚙️ Cấu hình
+### Bắt đầu Auto Chest
+1. Mở trang web game trong một tab
+2. Click icon extension
+3. Nhập URL trang web
+4. Click **"Bắt đầu"**
 
-### Test Mode
-- Bật **Test Mode** để sử dụng file test local
-- Tắt **Test Mode** để sử dụng website thực
+### Các nút điều khiển
+- **🎮 Bắt đầu**: Khởi động quá trình tự động
+- **⚡ Chạy ngay**: Bỏ qua thời gian chờ, chạy kiểm tra ngay lập tức
+- **🛑 Dừng lại**: Dừng hoàn toàn quá trình
 
-### URL Configuration (config.js)
-```javascript
-PROD_URLS: {
-    PHUC_LOI_DUONG: 'https://hoathinh3d.gg/phuc-loi-duong'
-}
+### Trạng thái hiển thị
+- **🟢 Đang chạy**: Extension đang kiểm tra trang web
+- **🟡 Đang chờ**: Extension đang đếm ngược thời gian chờ
+- **🔴 Đã dừng**: Extension không hoạt động
+
+## Cách hoạt động
+
+1. **Kiểm tra URL**: Extension chỉ hoạt động khi có tab chứa URL đã cấu hình
+2. **Tìm rương**: Quét trang web tìm các ảnh rương theo thứ tự ưu tiên
+3. **Click rương**: Tự động click vào rương đầu tiên tìm thấy
+4. **Chờ đợi**: 
+   - Phàm Giới, Thiên Cơ, Địa Nguyên: Đợi 10 phút rồi tiếp tục
+   - Chí Tôn: Kết thúc quá trình
+5. **Lặp lại**: Quay lại bước 2 cho đến khi tìm thấy rương Chí Tôn
+
+## Cấu trúc HTML mong đợi
+
+Extension tìm kiếm cấu trúc HTML như sau:
+
+```html
+<div class="chest-progress-container">
+    <div class="chest-box" data-id="1" id="chest-1">
+        <img src="/path/to/pham-gioi-closed.png" alt="Phàm Giới">
+        <p class="chest-label">Phàm Giới</p>
+    </div>
+    <!-- Các rương khác... -->
+</div>
 ```
 
-## 🔧 Thứ tự mở rương
+## Xử lý sự cố
 
-Extension sẽ tự động mở rương theo thứ tự:
+### Extension không hoạt động
+1. Kiểm tra URL đã nhập đúng chưa
+2. Đảm bảo trang web đã load hoàn tất
+3. Kiểm tra Console (F12) để xem log lỗi
 
-1. **Phàm Giới** (`pham-gioi-close.png` → `pham-gioi-open.png`)
-2. **Thiên Cơ** (`thien-co-close.png` → `thien-co-open.png`)  
-3. **Địa Nguyên** (`dia-nguyen-close.png` → `dia-nguyen-open.png`)
-4. **Chí Tôn** (`chi-ton-close.png` → `chi-ton-open.png`)
+### Không tìm thấy rương
+1. Kiểm tra cấu trúc HTML trang web có đúng không
+2. Kiểm tra tên file ảnh có chính xác không
+3. Đảm bảo ảnh đã load hoàn tất
 
-## 📊 Chu trình hoạt động
+### Click không hoạt động
+1. Kiểm tra element có thể click được không
+2. Có thể cần chỉnh sửa logic click trong `background.js`
 
-- **Tổng chu trình**: 4 chu trình
-- **Thời gian mỗi chu trình**: 30 phút
-- **Tổng thời gian**: 2 giờ
-- **Tự động khởi động lại**: Sau mỗi 30 phút
+## Phát triển
 
-## 🎮 UI Controls
-
-### Button States
-- **PHÚC LỢI ĐƯỜNG**: Trạng thái sẵn sàng
-- **PHÚC LỢI ĐƯỜNG 1/4 [Time] (Click để dừng)**: Đang chạy chu trình 1
-- **ĐANG CHẠY 2/4 (Click để dừng)**: Đang chạy chu trình 2
-
-### Colors
-- **Tím**: Trạng thái bình thường
-- **Đỏ**: Đang chạy  
-- **Xanh lá**: Hoàn thành
-
-## 🐛 Debug & Logs
-
-Mở **Developer Tools** (F12) để xem logs:
-
-```javascript
-// Background script logs
-🚀 PHÚC LỢI ĐƯỜNG Background script khởi động
-🎁 Detected Phúc Lợi Đường page, triggering auto-click...
-
-// Content script logs  
-🎁 Bắt đầu tìm và click rương phúc lợi theo thứ tự...
-✅ Tìm thấy rương Phàm Giới chưa mở
-✅ Đã click rương Phàm Giới thành công
+### Cấu trúc file
 ```
-
-## 📁 File Structure
-
-```
-hh3d-phucloiduong/
-├── manifest.json          # Extension manifest
-├── popup.html             # UI popup  
-├── popup.js              # UI logic
-├── content.js            # Page content script
-├── background.js         # Background service worker
-├── config.js            # URL configuration
-├── styles.css           # Additional styles (unused)
-├── force-click.js       # Force click utilities (unused)
-├── images/              # Extension icons
+hh3d-extension/
+├── manifest.json          # Cấu hình extension
+├── popup.html             # Giao diện popup
+├── popup.js               # Logic popup
+├── background.js          # Service worker chính  
+├── content.js             # Script chạy trên trang web
+├── images/                # Icon extension
 │   ├── icon16.png
-│   ├── icon48.png  
-│   └── icon128.png
-└── README.md           # This file
+│   ├── icon48.png
+│   ├── icon128.png
+│   └── chi-ton-close.png
+└── README.md
 ```
 
-## 🔒 Permissions
+### Tùy chỉnh thời gian chờ
+Sửa mảng `CHEST_PRIORITY` trong `background.js`:
 
-Extension cần các quyền sau:
-- `activeTab`: Truy cập tab hiện tại
-- `scripting`: Chạy script trên trang web  
-- `tabs`: Quản lý tabs
-- `storage`: Lưu trạng thái
-- `alarms`: Đếm ngược thời gian
-- `https://hoathinh3d.gg/*`: Truy cập website game
+```javascript
+const CHEST_PRIORITY = [
+    { name: 'pham-gioi-closed.png', label: 'Phàm Giới', waitTime: 600 }, // 10 phút
+    { name: 'thien-co-closed.png', label: 'Thiên Cơ', waitTime: 600 },   // 10 phút  
+    { name: 'dia-nguyen-closed.png', label: 'Địa Nguyên', waitTime: 600 }, // 10 phút
+    { name: 'chi-ton-closed.png', label: 'Chí Tôn', waitTime: 0 }        // Kết thúc
+];
+```
 
-## 🆘 Troubleshooting
+## Lưu ý bảo mật
 
-### Extension không hoạt động?
-1. Kiểm tra extension đã được enable chưa
-2. Refresh trang web và thử lại
-3. Kiểm tra Console logs (F12)
+- Extension chỉ chạy trên các trang web bạn chỉ định
+- Không thu thập dữ liệu cá nhân
+- Tất cả dữ liệu lưu trữ cục bộ trong Chrome
 
-### Không tìm thấy rương?
-1. Đảm bảo đang ở trang Phúc Lợi Đường
-2. Kiểm tra tên file ảnh rương có đúng format không
-3. Thử refresh trang và chờ load hoàn toàn
+## Hỗ trợ
 
-### Countdown không chính xác?
-1. Kiểm tra storage state: `chrome.storage.local.get(['phucLoiDuongState'])`
-2. Clear storage nếu cần: `chrome.storage.local.clear()`
-
-## 📝 Version History
-
-### v1.0.0
-- Tính năng cơ bản: Tự động mở rương Phúc Lợi Đường
-- Chu trình 4 lần, mỗi lần 30 phút
-- UI đếm ngược thời gian
-- Khôi phục trạng thái sau khi đóng/mở
+Nếu gặp vấn đề, hãy kiểm tra:
+1. Console của extension (F12 → Extension tab)
+2. Log trong background script  
+3. Cấu trúc HTML trang web đích
 
 ---
 
-**Developed by**: GitHub Copilot  
-**Game**: Hoạt Hình 3D (hoathinh3d.gg)  
-**License**: MIT
+**Phiên bản**: 1.0  
+**Tương thích**: Chrome 88+  
+**Manifest**: Version 3
