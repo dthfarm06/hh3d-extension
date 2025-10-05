@@ -45,7 +45,7 @@ Extension tự động nhận thưởng khoáng mạch cho game HoatHinh3D. Exte
 
 ### Bước 1: Truy cập trang khoáng mạch
 ```
-https://hoathinh3d.lol/khoang-mach?t=ab487
+https://hoathinh3d.gg/khoang-mach?t=ab487
 ```
 
 ### Bước 2: Extension tự động kích hoạt

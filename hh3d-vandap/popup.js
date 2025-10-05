@@ -207,8 +207,8 @@ class VanDapPopup {
         // Cập nhật available options
         this.updateAvailableOptions(state.availableOptions);
 
-        // Log update
-        this.addLogMessage(`📊 Cập nhật: ${state.questionCount}/5 câu - ${state.answer ? 'Có đáp án' : 'Chưa có đáp án'}`);
+        // Log update với thông tin về nguồn dữ liệu
+        this.addLogMessage(`📊 Cập nhật: ${state.questionCount}/5 câu (từ progress circles) - ${state.answer ? 'Có đáp án' : 'Chưa có đáp án'}`);
     }
 
     // Cập nhật danh sách options có sẵn

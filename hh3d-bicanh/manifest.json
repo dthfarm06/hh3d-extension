@@ -10,7 +10,7 @@
     "alarms"
   ],
   "host_permissions": [
-    "https://hoathinh3d.lol/*",
+    "https://hoathinh3d.gg/*",
     "file://*/*"
   ],
   "background": {
@@ -18,7 +18,7 @@
   },
   "content_scripts": [{
     "matches": [
-      "https://hoathinh3d.lol/bi-canh-tong-mon*",
+      "https://hoathinh3d.gg/bi-canh-tong-mon*",
       "file://*/*mock-bicanh.html*"
     ],
     "js": ["content.js"],

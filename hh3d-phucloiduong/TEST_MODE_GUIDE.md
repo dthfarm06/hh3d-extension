@@ -15,7 +15,7 @@ enableTestMode()  // Bật test mode, kiểm tra mỗi 30 giây
 
 **Qua URL Parameter:**
 ```
-https://hoathinh3d.lol/phuc-loi-duong?test=true
+https://hoathinh3d.gg/phuc-loi-duong?test=true
 ```
 
 ### 2. Tắt Test Mode

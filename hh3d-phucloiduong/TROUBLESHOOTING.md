@@ -86,7 +86,7 @@ Ctrl + F5 hoặc Ctrl + Shift + R
 ```json
 {
   "permissions": ["activeTab", "scripting", "tabs", "storage", "alarms"],
-  "host_permissions": ["https://hoathinh3d.lol/*", "file:///*"]
+  "host_permissions": ["https://hoathinh3d.gg/*", "file:///*"]
 }
 ```
 

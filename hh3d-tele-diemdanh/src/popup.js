@@ -274,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const teLeBtn = document.getElementById("te-le-button");
   if (teLeBtn) {
     teLeBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/danh-sach-thanh-vien-tong-mon?t=af075";
+      const url = "https://hoathinh3d.gg/danh-sach-thanh-vien-tong-mon?t=af075";
       try {
         const res = await chrome.runtime.sendMessage({ action: "openAndClick", url });
         if (res?.ok) setResult(res.message || "Đã Tế Lễ");
@@ -289,7 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const diemDanhBtn = document.getElementById("diem-danh-button");
   if (diemDanhBtn) {
     diemDanhBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/diem-danh?t=223e4";
+      const url = "https://hoathinh3d.gg/diem-danh?t=223e4";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Điểm Danh");
@@ -304,7 +304,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const vanDapBtn = document.getElementById("van-dap-button");
   if (vanDapBtn) {
     vanDapBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/van-dap-tong-mon";
+      const url = "https://hoathinh3d.gg/van-dap-tong-mon";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Vấn Đáp");
@@ -320,7 +320,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (phucLoiDuongBtn) {
     phucLoiDuongBtn.addEventListener("click", async () => {
       console.log('PHÚC LỢI ĐƯỜNG button clicked');
-      const url = "https://hoathinh3d.lol/phuc-loi-duong";
+      const url = "https://hoathinh3d.gg/phuc-loi-duong";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         console.log('Response:', res);
@@ -352,7 +352,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const tienDuyenBtn = document.getElementById("tien-duyen-button");
   if (tienDuyenBtn) {
     tienDuyenBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/tien-duyen";
+      const url = "https://hoathinh3d.gg/tien-duyen";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Tiên Duyên");
@@ -368,7 +368,7 @@ document.addEventListener("DOMContentLoaded", () => {
   if (thiluyentongmonBtn) {
     thiluyentongmonBtn.addEventListener("click", async () => {
       console.log('THÍ LUYỆN button clicked');
-      const url = "https://hoathinh3d.lol/thi-luyen-tong-mon-hh3d";
+      const url = "https://hoathinh3d.gg/thi-luyen-tong-mon-hh3d";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         console.log('Response:', res);
@@ -400,7 +400,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const thuongHoatDongBtn = document.getElementById("thuong-hoat-dong-button");
   if (thuongHoatDongBtn) {
     thuongHoatDongBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/bang-hoat-dong-ngay";
+      const url = "https://hoathinh3d.gg/bang-hoat-dong-ngay";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Thưởng Hoạt Động");
@@ -415,7 +415,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const khoangMachBtn = document.getElementById("khoang-mach-button");
   if (khoangMachBtn) {
     khoangMachBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/khoang-mach";
+      const url = "https://hoathinh3d.gg/khoang-mach";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Khoáng Mạch");
@@ -430,7 +430,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const vongQuayBtn = document.getElementById("vong-quay-button");
   if (vongQuayBtn) {
     vongQuayBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/vong-quay-phuc-van";
+      const url = "https://hoathinh3d.gg/vong-quay-phuc-van";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Vòng Quay");
@@ -445,7 +445,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const bicanhBtn = document.getElementById("bi-canh-button");
   if (bicanhBtn) {
     bicanhBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/bi-canh-tong-mon";
+      const url = "https://hoathinh3d.gg/bi-canh-tong-mon";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) {
@@ -470,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const hoangVucBtn = document.getElementById("hoang-vuc-button");
   if (hoangVucBtn) {
     hoangVucBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/hoang-vuc";
+      const url = "https://hoathinh3d.gg/hoang-vuc";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) {
@@ -494,7 +494,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const luanVoBtn = document.getElementById("luan-vo-button");
   if (luanVoBtn) {
     luanVoBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/luan-vo-duong";
+      const url = "https://hoathinh3d.gg/luan-vo-duong";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Luận Võ");
@@ -509,7 +509,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const doThachBtn = document.getElementById("do-thach-button");
   if (doThachBtn) {
     doThachBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/do-thach-hh3d";
+      const url = "https://hoathinh3d.gg/do-thach-hh3d";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Đổ Thạch");
@@ -524,7 +524,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const lichSuPhimBtn = document.getElementById("lich-su-phim-button");
   if (lichSuPhimBtn) {
     lichSuPhimBtn.addEventListener("click", async () => {
-      const url = "https://hoathinh3d.lol/lich-su";
+      const url = "https://hoathinh3d.gg/lich-su";
       try {
         const res = await chrome.runtime.sendMessage({ action: "checkInCurrentTab", url });
         if (res?.ok) setResult(res.message || "Đã Mở Lịch Sử Phim");

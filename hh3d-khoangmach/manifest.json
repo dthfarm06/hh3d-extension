@@ -13,7 +13,7 @@
   ],
   
   "host_permissions": [
-    "https://hoathinh3d.lol/*"
+    "https://hoathinh3d.gg/*"
   ],
   
   "background": {
@@ -23,7 +23,7 @@
   "content_scripts": [
     {
       "matches": [
-        "https://hoathinh3d.lol/khoang-mach*",
+        "https://hoathinh3d.gg/khoang-mach*",
         "file://*/test-debug.html*",
         "file://*/test-popup-functions.html*",
         "file://*/test-popup-mini.html*",

@@ -79,8 +79,8 @@ class VanDapHelper {
         } else {
             // Kiểm tra nhiều pattern URL khác nhau
             const vanDapPatterns = [
-                'hoathinh3d.lol/van-dap-tong-mon',
-                'hoathinh3d.lol/van-dap',
+                'hoathinh3d.gg/van-dap-tong-mon',
+                'hoathinh3d.gg/van-dap',
                 '/van-dap-tong-mon',
                 '/van-dap'
             ];
@@ -525,6 +525,29 @@ class VanDapHelper {
         return options;
     }
 
+    /**
+     * Đếm số câu hỏi đã hoàn thành bằng cách đếm progress circles có class "correct"
+     * @returns {number} Số câu hỏi đã hoàn thành
+     */
+    getCompletedQuestionCount() {
+        try {
+            const progressDiv = document.getElementById('progress');
+            if (!progressDiv) {
+                this.log('warn', 'Progress div not found, using internal counter');
+                return this.questionCount;
+            }
+
+            const correctCircles = progressDiv.querySelectorAll('.progress-circle.correct');
+            const count = correctCircles.length;
+            
+            this.log('info', `Found ${count} completed questions from progress circles`);
+            return count;
+        } catch (error) {
+            this.log('error', 'Error counting completed questions:', error);
+            return this.questionCount; // Fallback to internal counter
+        }
+    }
+
     // Tự động click đáp án
     autoClickAnswer(answer) {
         if (!answer || (!this.autoClick && !this.autoMode)) return false;
@@ -649,6 +672,14 @@ class VanDapHelper {
         // Cập nhật thông tin câu hỏi
         this.currentQuestion = currentQuestion;
         this.questionCount++;
+        
+        // Đồng bộ với progress circles để đảm bảo độ chính xác
+        const actualCount = this.getCompletedQuestionCount();
+        if (actualCount !== this.questionCount - 1) { // -1 vì câu hiện tại chưa hoàn thành
+            this.log('warn', `Question count mismatch: internal=${this.questionCount}, actual=${actualCount}. Syncing...`);
+            this.questionCount = actualCount + 1; // +1 vì đang xử lý câu mới
+        }
+        
         this.log('info', `Question count increased to: ${this.questionCount}/${this.maxQuestions}`);
         this.lastQuestionTime = Date.now();
         
@@ -736,11 +767,14 @@ class VanDapHelper {
 
     // Gửi update lên popup
     sendUpdateToPopup() {
+        // Sử dụng count thực tế từ progress circles
+        const actualCount = this.getCompletedQuestionCount();
+        
         const data = {
             action: 'questionUpdate',
             question: this.currentQuestion,
             answer: this.currentAnswer,
-            questionCount: this.questionCount,
+            questionCount: actualCount,
             maxQuestions: this.maxQuestions,
             isVanDapPage: this.isVanDapPage(),
             availableOptions: this.getAvailableOptions().map(o => o.text)
@@ -800,8 +834,11 @@ class VanDapHelper {
     restartQuiz() {
         this.log('info', 'Restarting quiz - clearing all memory...');
         
+        // Đồng bộ với progress circles để đảm bảo độ chính xác
+        const actualCount = this.getCompletedQuestionCount();
+        
         // Reset tất cả thông tin
-        this.questionCount = 0;
+        this.questionCount = actualCount; // Sử dụng count thực tế từ progress circles
         this.currentQuestion = null;
         this.currentAnswer = null;
         this.lastQuestionTime = 0;
@@ -810,7 +847,7 @@ class VanDapHelper {
         // IMPORTANT: Clear processed questions memory
         this.processedQuestions.clear();
         
-        this.log('info', 'Quiz restarted - memory cleared');
+        this.log('info', `Quiz restarted - memory cleared. Synced with ${actualCount} completed questions.`);
         
         // Gửi update lên popup
         this.sendUpdateToPopup();
@@ -825,11 +862,14 @@ class VanDapHelper {
 
     // Get current state
     getCurrentState() {
+        // Luôn đồng bộ với progress circles để đảm bảo độ chính xác
+        const actualCount = this.getCompletedQuestionCount();
+        
         return {
             isVanDapPage: this.isVanDapPage(),
             question: this.currentQuestion,
             answer: this.currentAnswer,
-            questionCount: this.questionCount,
+            questionCount: actualCount, // Sử dụng count từ progress circles
             maxQuestions: this.maxQuestions,
             autoMode: this.autoMode,
             availableOptions: this.getAvailableOptions().map(o => o.text),

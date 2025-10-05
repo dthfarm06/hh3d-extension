@@ -53,7 +53,7 @@ function initializeContentScript() {
   // Check if we're on the correct page
   if (!isKhoangMachPage()) {
     console.log('❌ Not on khoáng mạch page, content script inactive');
-    console.log('🔍 Expected: URL containing "hoathinh3d.lol/khoang-mach"');
+    console.log('🔍 Expected: URL containing "hoathinh3d.gg/khoang-mach"');
     return;
   }
   
@@ -77,8 +77,8 @@ function isKhoangMachPage() {
   const url = window.location.href;
   console.log('🔍 DEBUG: Current URL:', url);
   
-  const isMatch = url.includes('hoathinh3d.lol/khoang-mach') || 
-                  url.includes('hoathinh3d.lol/khoang-mach?t=ab487');
+  const isMatch = url.includes('hoathinh3d.gg/khoang-mach') || 
+                  url.includes('hoathinh3d.gg/khoang-mach?t=ab487');
   
   console.log('🔍 DEBUG: Is khoáng mạch page:', isMatch);
   return isMatch;

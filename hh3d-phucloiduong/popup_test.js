@@ -67,7 +67,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Find Phúc Lợi Đường tab
             const phucLoiDuongTab = tabs.find(tab => 
                 tab.url && (
-                    tab.url.includes('hoathinh3d.lol/phuc-loi-duong') ||
+                    tab.url.includes('hoathinh3d.gg/phuc-loi-duong') ||
                     tab.url.includes('mock-phucloiuong.html')
                 )
             );

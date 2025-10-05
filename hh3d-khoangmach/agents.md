@@ -1,5 +1,5 @@
 # Extension Khoáng Mạch
-# Kiểm tra xem url https://hoathinh3d.lol/khoang-mach có đang được mở trong trình duyệt hiện tại không(profile mà extension đang chạy)
+# Kiểm tra xem url https://hoathinh3d.gg/khoang-mach có đang được mở trong trình duyệt hiện tại không(profile mà extension đang chạy)
 # Tìm Mở Thượng hoặc Trung để bấm sau đó search tên khoáng mạch
 # Nếu Tìm thấy mỏ bất kỳ có ảnh mà có chữ inside.png -> Nếu có thì bấm vào ảnh -> Đợi popup mở lên -> Tìm nút nhận thưởng -> nếu có nhấn nút nhận thưởng -> countdown -> tìm nút có id = reload-btn và nhấn 
 Step 1: Tìm chữ button có class = mine-type-button và data-mine-type = silver

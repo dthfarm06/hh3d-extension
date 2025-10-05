@@ -53,7 +53,7 @@ function autoAttendanceOnLoad() {
   const currentUrl = window.location.href;
   
   // Kiểm tra trang phúc lợi đường
-  if (currentUrl.includes('hoathinh3d.lol/phuc-loi-duong') || 
+  if (currentUrl.includes('hoathinh3d.gg/phuc-loi-duong') || 
       currentUrl.includes('mock-phucloiuong.html')) {
     console.log('🎁 Đã vào trang Phúc Lợi Đường, bắt đầu tự động kiểm tra countdown...');
     

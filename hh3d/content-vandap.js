@@ -78,8 +78,8 @@ class VanDapHelper {
         } else {
             // Kiểm tra nhiều pattern URL khác nhau
             const vanDapPatterns = [
-                'hoathinh3d.lol/van-dap-tong-mon',
-                'hoathinh3d.lol/van-dap',
+                'hoathinh3d.gg/van-dap-tong-mon',
+                'hoathinh3d.gg/van-dap',
                 '/van-dap-tong-mon',
                 '/van-dap'
             ];
