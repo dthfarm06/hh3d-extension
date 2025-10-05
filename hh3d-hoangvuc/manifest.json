@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "HH3D Hoàng Vực Auto Attack",
+  "version": "1.0.0",
+  "description": "Tự động tấn công boss trong game Hoàng Vực khi popup xuất hiện",
+  
+  "permissions": [
+    "tabs",
+    "activeTab",
+    "storage",
+    "scripting"
+  ],
+  
+  "host_permissions": [
+    "https://hoathinh3d.gg/*"
+  ],
+  
+  "background": {
+    "service_worker": "background.js"
+  },
+  
+  "content_scripts": [
+    {
+      "matches": ["https://hoathinh3d.gg/hoang-vuc*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "HH3D Auto Attack Settings",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}
