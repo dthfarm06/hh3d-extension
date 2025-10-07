@@ -44,7 +44,7 @@ Extension Chrome Manifest V3 tổng hợp tất cả tính năng hỗ trợ trê
    - **ĐIỂM DANH**: Tự động mở trang và thực hiện Điểm Danh
 
 #### 🧠 **Vấn đáp thông minh**
-1. Vào trang: `https://hoathinh3d.mx/van-dap-tong-mon?t=xxxxx`
+1. Vào trang: `https://hoathinh3d.gg/van-dap-tong-mon?t=xxxxx`
 2. Popup sẽ **tự động hiện** khi vào trang
 3. Section "VẤN ĐÁP THÔNG MINH":
    - **Auto toggle**: Bật/tắt chế độ tự động
@@ -119,9 +119,9 @@ hh3d/
 ## 🔍 Testing
 
 ### Test URLs
-- **Tế Lễ**: `https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon?t=af075`
-- **Điểm Danh**: `https://hoathinh3d.mx/diem-danh?t=223e4`
-- **Vấn Đáp**: `https://hoathinh3d.mx/van-dap-tong-mon?t=xxxxx`
+- **Tế Lễ**: `https://hoathinh3d.gg/danh-sach-thanh-vien-tong-mon?t=af075`
+- **Điểm Danh**: `https://hoathinh3d.gg/diem-danh?t=223e4`
+- **Vấn Đáp**: `https://hoathinh3d.gg/van-dap-tong-mon?t=xxxxx`
 
 ### Test Scenarios
 1. ✅ **Tế Lễ flow**: Click button → New tab → Auto click → Confirm
@@ -169,7 +169,7 @@ hh3d/
 ### Privacy
 - ✅ **Local only**: Không có external API calls
 - ✅ **No tracking**: Không collect user data
-- ✅ **Host-restricted**: Chỉ hoạt động trên hoathinh3d.mx
+- ✅ **Host-restricted**: Chỉ hoạt động trên hoathinh3d.gg
 
 ## 📊 Version History
 

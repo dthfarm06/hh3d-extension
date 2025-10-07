@@ -1,302 +1,333 @@
-// Background script cho PHÚC LỢI ĐƯỜNG extension
-console.log('🚀 PHÚC LỢI ĐƯỜNG Background script khởi động');
+// background.js - Service Worker xử lý logic chính
+let isActive = false;
+let targetUrl = '';
+let currentTimer = null;
+let timeRemaining = 0;
+let lastChest = '';
 
-// Biến để track icon update interval
-let iconUpdateInterval = null;
+// Danh sách các rương theo thứ tự ưu tiên
+const CHEST_PRIORITY = [
+    { name: 'pham-gioi-close.png', label: 'Phàm Giới', waitTime: 600 }, // 10 phút
+    { name: 'thien-co-close.png', label: 'Thiên Cơ', waitTime: 600 }, // 10 phút
+    { name: 'dia-nguyen-close.png', label: 'Địa Nguyên', waitTime: 600 }, // 10 phút
+    { name: 'chi-ton-close.png', label: 'Chí Tôn', waitTime: 0 } // Kết thúc
+];
 
-// Hàm tạo icon động với text
-function createDynamicIcon(text, backgroundColor = '#9C27B0', textColor = '#FFFFFF') {
-    console.log(`🎨 Creating dynamic icon with text: "${text}", bg: ${backgroundColor}`);
+// Khởi tạo extension
+chrome.runtime.onInstalled.addListener(() => {
+    console.log('HH3D Auto Chest Extension installed');
+});
+
+// Lắng nghe message từ popup
+chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    switch (message.type) {
+        case 'start':
+            startAutoChest(message.targetUrl);
+            sendResponse({ success: true });
+            break;
+        case 'stop':
+            stopAutoChest();
+            sendResponse({ success: true });
+            break;
+        case 'runNow':
+            runNow();
+            sendResponse({ success: true });
+            break;
+        case 'getStatus':
+            sendResponse({
+                isActive: isActive,
+                timeRemaining: timeRemaining,
+                lastChest: lastChest
+            });
+            break;
+    }
+    return true;
+});
+
+// Bắt đầu auto chest
+async function startAutoChest(url) {
+    targetUrl = url;
+    isActive = true;
     
-    // Tạo canvas 128x128 (kích thước icon lớn nhất)
-    const canvas = new OffscreenCanvas(128, 128);
-    const ctx = canvas.getContext('2d');
+    // Lưu trạng thái
+    await chrome.storage.sync.set({ 
+        isActive: true, 
+        targetUrl: url 
+    });
     
-    // Vẽ nền
-    ctx.fillStyle = backgroundColor;
-    ctx.fillRect(0, 0, 128, 128);
+    // Chạy ngay lần đầu
+    await runChestCheck();
     
-    // Vẽ border
-    ctx.strokeStyle = '#FFFFFF';
-    ctx.lineWidth = 4;
-    ctx.strokeRect(2, 2, 124, 124);
-    
-    // Vẽ text
-    ctx.fillStyle = textColor;
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'middle';
-    
-    // Điều chỉnh font size dựa trên độ dài text
-    let fontSize = text.length <= 2 ? 60 : (text.length <= 3 ? 45 : 35);
-    ctx.font = `bold ${fontSize}px Arial`;
-    
-    ctx.fillText(text, 64, 64);
-    
-    return canvas;
+    // Thông báo popup
+    notifyPopup();
 }
 
-// Hàm cập nhật icon extension
-async function updateExtensionIcon(minutes = null, cyclesLeft = null, isCompleted = false) {
+// Dừng auto chest
+async function stopAutoChest() {
+    isActive = false;
+    clearTimer();
+    
+    // Xóa alarm nếu có
+    chrome.alarms.clear('chestCheck');
+    
+    // Lưu trạng thái
+    await chrome.storage.sync.set({ isActive: false });
+    
+    // Thông báo popup
+    notifyPopup();
+}
+
+// Chạy ngay
+async function runNow() {
+    if (!isActive) return;
+    
+    clearTimer();
+    await runChestCheck();
+}
+
+// Chạy kiểm tra rương
+async function runChestCheck() {
+    if (!isActive) return;
+    
+    console.log('🔍 Bắt đầu kiểm tra rương...', new Date().toLocaleTimeString());
+    
     try {
-        let iconData;
+        // Tìm tab có URL phù hợp
+        const tabs = await chrome.tabs.query({});
+        console.log('📋 Tìm thấy', tabs.length, 'tabs đang mở');
         
-        if (isCompleted) {
-            // Hoàn thành tất cả - icon xanh với số 0
-            iconData = createDynamicIcon('0', '#4CAF50', '#FFFFFF');
-        } else if (minutes !== null && minutes > 0) {
-            // Đang đếm ngược - icon tím với số phút
-            iconData = createDynamicIcon(minutes.toString(), '#9C27B0', '#FFFFFF');
-        } else if (cyclesLeft !== null && cyclesLeft > 0) {
-            // Hết thời gian chu trình hiện tại - icon xanh với số lượt còn lại
-            iconData = createDynamicIcon(cyclesLeft.toString(), '#4CAF50', '#FFFFFF');
-        } else {
-            // Hết tất cả lượt - icon đỏ với số 0
-            iconData = createDynamicIcon('0', '#f44336', '#FFFFFF');
+        const targetTab = tabs.find(tab => 
+            tab.url && tab.url.includes(new URL(targetUrl).hostname)
+        );
+        
+        if (!targetTab) {
+            console.log('❌ Không tìm thấy tab với URL:', targetUrl);
+            console.log('📝 Các tab hiện tại:', tabs.map(t => t.url));
+            // Thử lại sau 1 phút
+            scheduleNextCheck(60);
+            return;
         }
         
-        // Tạo ImageData cho các size khác nhau
-        const imageData128 = iconData.getContext('2d').getImageData(0, 0, 128, 128);
+        console.log('✅ Tìm thấy tab phù hợp:', targetTab.url, '(Tab ID:', targetTab.id, ')');
         
-        // Tạo canvas nhỏ hơn cho các size 48x48 và 16x16
-        const canvas48 = new OffscreenCanvas(48, 48);
-        const ctx48 = canvas48.getContext('2d');
-        ctx48.drawImage(iconData, 0, 0, 48, 48);
-        const imageData48 = ctx48.getImageData(0, 0, 48, 48);
-        
-        const canvas16 = new OffscreenCanvas(16, 16);
-        const ctx16 = canvas16.getContext('2d');
-        ctx16.drawImage(iconData, 0, 0, 16, 16);
-        const imageData16 = ctx16.getImageData(0, 0, 16, 16);
-        
-        // Cập nhật icon
-        chrome.action.setIcon({
-            imageData: {
-                '16': imageData16,
-                '48': imageData48,
-                '128': imageData128
-            }
-        }, () => {
-            if (chrome.runtime.lastError) {
-                console.log('❌ Error updating icon:', chrome.runtime.lastError.message);
-            } else {
-                console.log(`✅ Icon updated successfully`);
-            }
+        // Inject content script và chạy kiểm tra
+        console.log('💉 Đang inject script và kiểm tra rương...');
+        const results = await chrome.scripting.executeScript({
+            target: { tabId: targetTab.id },
+            func: checkForChests,
+            args: [CHEST_PRIORITY]
         });
+        
+        console.log('📊 Kết quả từ script:', results);
+        
+        if (results && results[0] && results[0].result) {
+            const result = results[0].result;
+            console.log('🎯 Chi tiết kết quả:', result);
+            
+            if (result.found) {
+                console.log('🎉 Tìm thấy rương:', result.chestLabel, '(' + result.chestName + ')');
+                lastChest = result.chestLabel;
+                await chrome.storage.sync.set({ lastChest: lastChest });
+                
+                // Click vào rương
+                console.log('👆 Đang thực hiện click vào rương...');
+                const clickResults = await chrome.scripting.executeScript({
+                    target: { tabId: targetTab.id },
+                    func: clickChest,
+                    args: [result.chestName]
+                });
+                
+                console.log('🖱️ Kết quả click:', clickResults);
+                
+                // Xử lý sau khi click
+                if (result.waitTime > 0) {
+                    console.log('⏳ Đợi', result.waitTime, 'giây trước khi kiểm tra tiếp...');
+                    // Đợi và tiếp tục
+                    scheduleNextCheck(result.waitTime);
+                } else {
+                    // Kết thúc (rương Chí Tôn)
+                    console.log('🏆 Đã hoàn thành! Tìm thấy rương Chí Tôn.');
+                    await stopAutoChest();
+                }
+            } else {
+                console.log('❌ Không tìm thấy rương nào cần mở');
+                console.log('🔄 Thử lại sau 1 phút...');
+                // Không tìm thấy rương nào, thử lại sau 1 phút
+                scheduleNextCheck(60);
+            }
+        } else {
+            console.log('⚠️ Không nhận được kết quả từ script');
+            scheduleNextCheck(60);
+        }
         
     } catch (error) {
-        console.error('❌ Error creating dynamic icon:', error);
-    }
-}
-
-// Hàm reset icon về mặc định
-function resetIconToDefault() {
-    chrome.action.setIcon({
-        path: {
-            '16': 'images/icon16.png',
-            '48': 'images/icon48.png',
-            '128': 'images/icon128.png'
-        }
-    }, () => {
-        if (chrome.runtime.lastError) {
-            console.log('❌ Error resetting icon:', chrome.runtime.lastError.message);
-        } else {
-            console.log('✅ Icon reset to default');
-        }
-    });
-}
-
-// Hàm bắt đầu update icon theo thời gian thực
-function startIconUpdateTimer() {
-    // Clear existing interval
-    if (iconUpdateInterval) {
-        clearInterval(iconUpdateInterval);
+        console.error('Lỗi khi kiểm tra rương:', error);
+        // Thử lại sau 1 phút
+        scheduleNextCheck(60);
     }
     
-    console.log('⏰ Starting icon update timer');
-    
-    iconUpdateInterval = setInterval(async () => {
-        try {
-            const result = await chrome.storage.local.get(['phucLoiDuongState']);
-            const state = result.phucLoiDuongState;
-            
-            if (!state || !state.isRunning) {
-                // Không chạy - dùng icon mặc định
-                resetIconToDefault();
-                return;
-            }
-            
-            if (state.endTime) {
-                const now = Date.now();
-                const timeLeft = Math.max(0, Math.floor((state.endTime - now) / 1000));
-                const minutesLeft = Math.floor(timeLeft / 60);
-                
-                if (timeLeft > 0) {
-                    // Còn thời gian - hiển thị phút còn lại
-                    updateExtensionIcon(minutesLeft);
-                } else {
-                    // Hết thời gian chu trình hiện tại
-                    const cyclesRemaining = state.maxCycles - state.currentCycle;
-                    if (cyclesRemaining > 0) {
-                        // Còn chu trình - hiển thị số lượt còn lại
-                        updateExtensionIcon(null, cyclesRemaining);
-                    } else {
-                        // Hết tất cả chu trình
-                        updateExtensionIcon(null, null, true);
-                    }
-                }
-            }
-        } catch (error) {
-            console.error('❌ Error in icon update timer:', error);
-        }
-    }, 5000); // Update mỗi 5 giây
+    notifyPopup();
 }
 
-// Hàm dừng update icon timer
-function stopIconUpdateTimer() {
-    if (iconUpdateInterval) {
-        clearInterval(iconUpdateInterval);
-        iconUpdateInterval = null;
-        console.log('⏹️ Stopped icon update timer');
-    }
-    resetIconToDefault();
-}
-
-// Lắng nghe sự kiện extension được cài đặt hoặc cập nhật
-chrome.runtime.onInstalled.addListener((details) => {
-    console.log('📦 Extension installed/updated:', details.reason);
+// Lên lịch kiểm tra tiếp theo
+function scheduleNextCheck(seconds) {
+    clearTimer();
+    timeRemaining = seconds;
     
-    if (details.reason === 'install') {
-        console.log('🎉 Lần đầu cài đặt PHÚC LỢI ĐƯỜNG extension');
-        // Reset icon về mặc định khi cài đặt
-        resetIconToDefault();
-    } else if (details.reason === 'update') {
-        console.log('🔄 Extension đã được cập nhật');
-        // Khôi phục icon nếu có state đang chạy
-        chrome.storage.local.get(['phucLoiDuongState'], (result) => {
-            if (result.phucLoiDuongState && result.phucLoiDuongState.isRunning) {
-                startIconUpdateTimer();
-            } else {
-                resetIconToDefault();
-            }
-        });
-    }
-});
-
-// Lắng nghe sự kiện tab được cập nhật để tự động trigger phúc lợi đường
-chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
-    // Chỉ xử lý khi tab đã load hoàn toàn
-    if (changeInfo.status === 'complete' && tab.url) {
-        console.log(`📍 Tab ${tabId} loaded: ${tab.url}`);
+    console.log('⏰ Lên lịch kiểm tra tiếp theo sau', seconds, 'giây');
+    
+    currentTimer = setInterval(() => {
+        timeRemaining--;
         
-        // Kiểm tra xem có phải trang phúc lợi đường không
-        if (tab.url.includes('hoathinh3d.mx/phuc-loi-duong') || 
-            tab.url.includes('mock-phucloiuong.html')) {
-            console.log('🎁 Detected Phúc Lợi Đường page, triggering auto-click...');
-            
-            // Delay một chút để trang load hoàn toàn
-            setTimeout(() => {
-                triggerAutoClickTreasureChests(tabId);
-            }, 2000);
+        // Log mỗi phút
+        if (timeRemaining % 60 === 0) {
+            console.log('⏳ Còn lại', Math.floor(timeRemaining / 60), 'phút');
         }
-    }
-});
+        
+        notifyPopup();
+        
+        if (timeRemaining <= 0) {
+            console.log('🔄 Hết thời gian chờ, bắt đầu kiểm tra lại...');
+            clearTimer();
+            runChestCheck();
+        }
+    }, 1000);
+}
 
-// Hàm trigger auto-click rương từ background
-function triggerAutoClickTreasureChests(tabId) {
-    console.log('🎁 Triggering auto-click treasure chests on tab:', tabId);
-    
-    // Gửi message đến content script để thực hiện auto-click
-    chrome.tabs.sendMessage(tabId, {
-        type: 'AUTO_CLICK_TREASURES'
-    }, (response) => {
-        if (chrome.runtime.lastError) {
-            console.log('❌ Error sending message to content script:', chrome.runtime.lastError.message);
-        } else if (response) {
-            console.log('✅ Content script response:', response);
-        }
-    });
-    
-    // Backup: dispatch event trực tiếp nếu sendMessage không hoạt động
-    chrome.scripting.executeScript({
-        target: { tabId: tabId },
-        func: () => {
-            window.dispatchEvent(new CustomEvent('autoClickTreasureChests'));
-        }
-    }, (results) => {
-        if (chrome.runtime.lastError) {
-            console.log('❌ Error executing script:', chrome.runtime.lastError.message);
-        } else {
-            console.log('✅ Auto-click event dispatched successfully');
-        }
+// Xóa timer
+function clearTimer() {
+    if (currentTimer) {
+        clearInterval(currentTimer);
+        currentTimer = null;
+    }
+    timeRemaining = 0;
+}
+
+// Thông báo popup về thay đổi trạng thái
+function notifyPopup() {
+    chrome.runtime.sendMessage({
+        type: 'statusUpdate',
+        isActive: isActive,
+        timeRemaining: timeRemaining,
+        lastChest: lastChest
+    }).catch(() => {
+        // Popup có thể đã đóng, bỏ qua lỗi
     });
 }
 
-// Xử lý messages từ popup hoặc content scripts
-chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
-    console.log('📨 Background received message:', message);
+// Function được inject vào trang web để kiểm tra rương
+function checkForChests(chestPriority) {
+    console.log('🔍 [Content] Bắt đầu tìm kiếm rương trên trang:', window.location.href);
+    console.log('🎯 [Content] Danh sách rương cần tìm:', chestPriority.map(c => c.name));
     
-    if (message.type === 'UPDATE_ICON') {
-        // Cập nhật icon từ popup
-        const { minutes, cyclesLeft, isCompleted } = message;
-        updateExtensionIcon(minutes, cyclesLeft, isCompleted);
-        sendResponse({success: true});
-        return true;
+    // Kiểm tra container trước
+    const chestContainer = document.querySelector('.chest-progress-container');
+    if (!chestContainer) {
+        console.log('❌ [Content] Không tìm thấy .chest-progress-container');
+    } else {
+        console.log('✅ [Content] Tìm thấy container rương');
     }
     
-    if (message.type === 'START_ICON_TIMER') {
-        // Bắt đầu icon timer
-        startIconUpdateTimer();
-        sendResponse({success: true});
-        return true;
-    }
+    // Đếm tổng số ảnh trên trang
+    const allImages = document.querySelectorAll('img');
+    console.log('🖼️ [Content] Tổng số ảnh trên trang:', allImages.length);
     
-    if (message.type === 'STOP_ICON_TIMER') {
-        // Dừng icon timer
-        stopIconUpdateTimer();
-        sendResponse({success: true});
-        return true;
-    }
+    // Log tất cả src của ảnh để debug
+    const imageSrcs = Array.from(allImages).map(img => img.src).filter(src => src);
+    console.log('📝 [Content] Danh sách src ảnh:', imageSrcs);
     
-    if (message.type === 'TRIGGER_PHUC_LOI_DUONG') {
-        // Được gọi từ popup để trigger phúc lợi đường
-        chrome.tabs.query({active: true, currentWindow: true}, (tabs) => {
-            if (tabs[0]) {
-                triggerAutoClickTreasureChests(tabs[0].id);
-                sendResponse({success: true});
-            } else {
-                sendResponse({success: false, error: 'No active tab found'});
+    // Tìm kiếm các ảnh theo thứ tự ưu tiên
+    for (const chest of chestPriority) {
+        console.log('🔍 [Content] Đang tìm:', chest.name);
+        
+        for (const img of allImages) {
+            if (img.src && img.src.includes(chest.name)) {
+                console.log('🎉 [Content] Tìm thấy rương:', chest.name, 'tại:', img.src);
+                
+                // Kiểm tra container của ảnh
+                const chestBox = img.closest('.chest-box');
+                console.log('📦 [Content] Chest box container:', chestBox ? chestBox.className : 'không có');
+                
+                return {
+                    found: true,
+                    chestName: chest.name,
+                    chestLabel: chest.label,
+                    waitTime: chest.waitTime,
+                    imageSrc: img.src,
+                    hasChestBox: !!chestBox,
+                    chestBoxClasses: chestBox ? chestBox.className : ''
+                };
             }
-        });
-        return true; // Keep message channel open
-    }
-    
-    if (message.type === 'GET_PHUC_LOI_DUONG_STATUS') {
-        // Trả về trạng thái hiện tại của phúc lợi đường
-        chrome.storage.local.get(['phucLoiDuongState'], (result) => {
-            sendResponse({
-                success: true,
-                state: result.phucLoiDuongState || null
-            });
-        });
-        return true; // Keep message channel open
-    }
-    
-    return false;
-});
-
-// Xử lý khi extension khởi động
-chrome.runtime.onStartup.addListener(() => {
-    console.log('🔄 Extension startup detected');
-    
-    // Kiểm tra và khôi phục trạng thái phúc lợi đường nếu có
-    chrome.storage.local.get(['phucLoiDuongState'], (result) => {
-        if (result.phucLoiDuongState && result.phucLoiDuongState.isRunning) {
-            console.log('🔄 Restoring Phúc Lợi Đường state:', result.phucLoiDuongState);
-            startIconUpdateTimer();
-        } else {
-            resetIconToDefault();
         }
-    });
-});
+    }
+    
+    console.log('❌ [Content] Không tìm thấy rương nào cần mở');
+    return { found: false };
+}
 
-console.log('✅ PHÚC LỢI ĐƯỜNG Background script initialized successfully');
+// Function được inject để click vào rương
+function clickChest(chestName) {
+    console.log('👆 [Content] Bắt đầu click vào rương:', chestName);
+    
+    const images = document.querySelectorAll('img');
+    console.log('🖼️ [Content] Đang tìm trong', images.length, 'ảnh');
+    
+    for (const img of images) {
+        if (img.src && img.src.includes(chestName)) {
+            console.log('🎯 [Content] Tìm thấy ảnh rương:', img.src);
+            
+            // Thử click vào ảnh trực tiếp
+            console.log('🖱️ [Content] Click trực tiếp vào ảnh...');
+            img.click();
+            
+            // Thử click vào parent element
+            if (img.parentElement) {
+                console.log('🖱️ [Content] Click vào parent element:', img.parentElement.tagName, img.parentElement.className);
+                img.parentElement.click();
+            }
+            
+            // Thử tìm chest-box container
+            let container = img.closest('.chest-box');
+            if (container) {
+                console.log('🖱️ [Content] Click vào chest-box container:', container.className);
+                container.click();
+                
+                // Thử dispatch mouse events
+                const mouseEvents = ['mousedown', 'mouseup', 'click'];
+                mouseEvents.forEach(eventType => {
+                    const event = new MouseEvent(eventType, {
+                        view: window,
+                        bubbles: true,
+                        cancelable: true
+                    });
+                    container.dispatchEvent(event);
+                    console.log('📡 [Content] Dispatched', eventType, 'event');
+                });
+            } else {
+                console.log('⚠️ [Content] Không tìm thấy .chest-box container');
+            }
+            
+            console.log('✅ [Content] Hoàn thành click vào rương:', chestName);
+            return { success: true, imageSrc: img.src, hasContainer: !!container };
+        }
+    }
+    
+    console.log('❌ [Content] Không tìm thấy ảnh để click:', chestName);
+    return { success: false };
+}
+
+// Khôi phục trạng thái khi extension restart
+chrome.runtime.onStartup.addListener(async () => {
+    const result = await chrome.storage.sync.get(['isActive', 'targetUrl', 'lastChest']);
+    
+    if (result.isActive && result.targetUrl) {
+        isActive = result.isActive;
+        targetUrl = result.targetUrl;
+        lastChest = result.lastChest || '';
+        
+        // Chạy kiểm tra sau 5 giây
+        setTimeout(() => {
+            runChestCheck();
+        }, 5000);
+    }
+});

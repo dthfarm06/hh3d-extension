@@ -102,7 +102,7 @@ echo 5. Extension will be loaded with 🎯 icon
 echo.
 echo 🧪 Testing:
 echo - Open mock\mock-vandap-improved.html for testing
-echo - Or visit hoathinh3d.mx/van-dap-tong-mon for production
+echo - Or visit hoathinh3d.gg/van-dap-tong-mon for production
 echo.
 echo ✨ Ready to use!
 pause

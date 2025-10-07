@@ -14,7 +14,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
     }
 
     // Kiểm tra xem có phải trang vấn đáp không
-    const isVanDapPage = tab.url.includes('hoathinh3d.mx/van-dap-tong-mon') || 
+    const isVanDapPage = tab.url.includes('hoathinh3d.gg/van-dap-tong-mon') || 
                          tab.url.includes('mock-vandap.html');
     
     if (isVanDapPage) {
@@ -49,7 +49,7 @@ chrome.tabs.onActivated.addListener(async (activeInfo) => {
         
         // Kiểm tra xem có phải trang vấn đáp không
         const isVanDapPage = tab.url && (
-            tab.url.includes('hoathinh3d.mx/van-dap-tong-mon') || 
+            tab.url.includes('hoathinh3d.gg/van-dap-tong-mon') || 
             tab.url.includes('mock-vandap.html')
         );
         
@@ -108,7 +108,7 @@ chrome.action.onClicked.addListener((tab) => {
     console.log('[VanDap Background] Extension icon clicked on tab:', tab.url);
     
     // Kiểm tra xem có phải trang vấn đáp không
-    const isVanDapPage = tab.url.includes('hoathinh3d.mx/van-dap-tong-mon') || 
+    const isVanDapPage = tab.url.includes('hoathinh3d.gg/van-dap-tong-mon') || 
                          tab.url.includes('mock-vandap.html');
     
     if (!isVanDapPage) {

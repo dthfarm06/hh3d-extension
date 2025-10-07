@@ -8,8 +8,8 @@ Merge hai extension hiện tại thành một extension tổng hợp tên `hh3d`
 ### 1. hh3d-tele-diemdanh
 - **Chức năng**: Tự động Tế Lễ và Điểm Danh
 - **URLs**: 
-  - Tế Lễ: `https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon?t=af075`
-  - Điểm Danh: `https://hoathinh3d.mx/diem-danh?t=223e4`
+  - Tế Lễ: `https://hoathinh3d.gg/danh-sach-thanh-vien-tong-mon?t=af075`
+  - Điểm Danh: `https://hoathinh3d.gg/diem-danh?t=223e4`
 - **Features**:
   - Popup với 2 nút: "TẾ LỄ" và "ĐIỂM DANH"
   - Tự động click nút trên webpage
@@ -18,7 +18,7 @@ Merge hai extension hiện tại thành một extension tổng hợp tên `hh3d`
 
 ### 2. hh3d-vandap
 - **Chức năng**: Tự động giải Vấn Đáp
-- **URLs**: `https://hoathinh3d.mx/van-dap-tong-mon*`
+- **URLs**: `https://hoathinh3d.gg/van-dap-tong-mon*`
 - **Features**:
   - AI phát hiện câu hỏi thông minh (multi-strategy detection)
   - Shadow DOM support và fuzzy matching
@@ -78,20 +78,20 @@ hh3d/
     "activeTab"
   ],
   
-  "host_permissions": ["https://hoathinh3d.mx/*"],
+  "host_permissions": ["https://hoathinh3d.gg/*"],
 
   "content_scripts": [
     {
       "matches": [
-        "https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon*",
-        "https://hoathinh3d.mx/diem-danh*"
+        "https://hoathinh3d.gg/danh-sach-thanh-vien-tong-mon*",
+        "https://hoathinh3d.gg/diem-danh*"
       ],
       "js": ["content-tele-diemdanh.js"],
       "run_at": "document_idle"
     },
     {
       "matches": [
-        "https://hoathinh3d.mx/van-dap-tong-mon*"
+        "https://hoathinh3d.gg/van-dap-tong-mon*"
       ],
       "js": ["content-vandap.js"],
       "run_at": "document_idle"
@@ -242,7 +242,7 @@ hh3d/
 
 ### Permissions:
 - Minimum required permissions
-- Host permissions chỉ cho hoathinh3d.mx
+- Host permissions chỉ cho hoathinh3d.gg
 - No external API calls
 
 ### Data handling:

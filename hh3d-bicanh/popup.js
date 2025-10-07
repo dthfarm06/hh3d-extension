@@ -19,7 +19,7 @@ class PopupController {
 
   // Check if URL matches game page (with support for query parameters)
   isGameUrl(url) {
-    return url.includes('hoathinh3d.mx/bi-canh-tong-mon') || 
+    return url.includes('hoathinh3d.gg/bi-canh-tong-mon') || 
            url.includes('mock-bicanh.html');
   }
 
@@ -28,7 +28,7 @@ class PopupController {
     // First try the standard URL patterns
     let tabs = await chrome.tabs.query({ 
       url: [
-        'https://hoathinh3d.mx/bi-canh-tong-mon*',
+        'https://hoathinh3d.gg/bi-canh-tong-mon*',
         'file://*/*mock-bicanh.html*'
       ]
     });

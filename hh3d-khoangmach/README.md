@@ -1,238 +1,151 @@
-# HH3D Khoáng Mạch Auto Extension
+# HH3D Khoang Mach Auto Extension
 
-## 🏔️ Giới Thiệu
+Extension Chrome tự động để nhận thưởng trên trang web HH3D.
 
-Extension tự động nhận thưởng khoáng mạch cho game HoatHinh3D. Extension hoạt động chỉ trên trang khoáng mạch và tự động thu thập thưởng mỗi 15 phút.
+## 🚀 Tính năng
 
-## ✨ Tính Năng
+- ✅ Chỉ hoạt động khi URL được chỉ định đang mở trên trình duyệt
+- ✅ Tự động tìm modal với id = `user-modal` có `style="display: block;"`
+- ✅ Tự động nhấn nút `reload-btn` trên modal
+- ✅ Đợi 3 giây sau khi nhấn reload
+- ✅ Tự động nhấn nút `claim-reward` với data-mine-id="68" và data-user-id="125020"
+- ✅ Phát âm thanh khi thành công
+- ✅ Logging đầy đủ cho tất cả hoạt động
+- ✅ Giao diện popup để cấu hình và theo dõi
 
-- ✅ **Tự động click "Làm mới"** trước khi nhận thưởng
-- ✅ **Tự động nhận thưởng** mỗi 15 phút
-- ✅ **Hoạt động ngầm** kể cả khi tab inactive  
-- ✅ **Countdown timer** hiển thị thời gian còn lại
-- ✅ **Persistent state** - Không mất tiến độ khi restart browser
-- ✅ **Smart recovery** - Tự động phục hồi khi có lỗi
-- ✅ **Enhanced error handling** - Xử lý lỗi kết nối tốt hơn
-- ✅ **Auto content script injection** - Tự động inject script khi cần
-- ✅ **Notification system** - Thông báo khi nhận thưởng
-- ✅ **Popup UI** đơn giản để kiểm tra trạng thái
+## 📁 Cấu trúc thư mục
 
-## 🚀 Cài Đặt
+```
+hh3d-extension/
+├── manifest.json          # Cấu hình extension
+├── content.js            # Script chính xử lý logic
+├── background.js         # Background service worker
+├── popup.html           # Giao diện popup
+├── popup.js             # Logic popup
+├── sounds/
+│   ├── khoangmach.mp3   # Âm thanh thành công
+│   └── sound-manager.js # Quản lý âm thanh
+├── icons/
+│   ├── icon16.png       # Icon 16x16
+│   ├── icon48.png       # Icon 48x48
+│   └── icon128.png      # Icon 128x128
+└── README.md            # Hướng dẫn này
+```
 
-### Cách 1: Tải từ Chrome Web Store (Sắp có)
-*Đang chuẩn bị submit lên Chrome Web Store*
-
-### Cách 2: Cài đặt thủ công (Developer Mode)
+## 🔧 Cài đặt
 
 1. **Tải extension:**
-   - Tải file ZIP hoặc clone repository này
-   - Giải nén vào một thư mục
+   - Clone hoặc download thư mục này về máy
 
-2. **Bật Developer Mode:**
-   - Mở Chrome và truy cập `chrome://extensions/`
-   - Bật "Developer mode" ở góc trên bên phải
+2. **Mở Chrome Extensions:**
+   - Vào `chrome://extensions/`
+   - Bật "Developer mode" (ở góc trên bên phải)
 
 3. **Load extension:**
-   - Click "Load unpacked"
-   - Chọn thư mục chứa extension
-   - Extension sẽ xuất hiện trong danh sách
+   - Nhấn "Load unpacked"
+   - Chọn thư mục `hh3d-khoangmach`
 
-4. **Kích hoạt:**
-   - Đảm bảo extension được bật (toggle ON)
-   - Icon 🏔️ sẽ xuất hiện trên thanh công cụ
+4. **Cấu hình:**
+   - Nhấn vào icon extension trên thanh công cụ
+   - Nhập URL mục tiêu (ví dụ: `hh3d.com` hoặc domain của trang web)
+   - Bật toggle "Kích hoạt Extension"
+   - Nhấn "💾 Lưu cấu hình"
 
-## 📖 Hướng Dẫn Sử Dụng
+## 🎮 Cách sử dụng
 
-### Bước 1: Truy cập trang khoáng mạch
+1. **Tự động:**
+   - Extension sẽ tự động chạy khi bạn truy cập URL đã cấu hình
+   - Mỗi 5 phút extension sẽ kiểm tra modal và thực hiện các bước tự động
+
+2. **Thủ công:**
+   - Mở popup extension
+   - Nhấn "🧪 Test thủ công" để chạy ngay lập tức
+
+3. **Theo dõi:**
+   - Xem logs trong popup để biết trạng thái
+   - Kiểm tra Console (F12) để xem logs chi tiết
+
+## 📋 Logs và Debug
+
+Extension cung cấp logging đầy đủ:
+
+- **Popup logs:** Hiển thị trong giao diện popup
+- **Console logs:** Xem trong DevTools (F12) với prefix `[HH3D Extension]`
+- **Background logs:** Xem trong `chrome://extensions/` > Extension details > Service worker
+
+### Các log quan trọng:
+
 ```
-https://hoathinh3d.mx/khoang-mach?t=ab487
-```
-
-### Bước 2: Extension tự động kích hoạt
-- Extension sẽ tự động phát hiện trang khoáng mạch
-- Badge trên icon sẽ chuyển thành "WAIT" (màu cam)
-- Bắt đầu đếm ngược 15 phút
-
-### Bước 3: Kiểm tra trạng thái
-- Click vào icon extension để mở popup
-- Xem countdown timer và thống kê
-- Có thể dừng/bắt đầu bằng tay nếu cần
-
-### Bước 4: Tự động nhận thưởng
-- Khi đến giờ, extension sẽ tự động click nút nhận thưởng
-- Badge chuyển thành "ON" (màu xanh) khi đang thu thập
-- Sau khi thành công, lại bắt đầu chu kỳ mới
-
-## 🎛️ Popup Interface
-
-### Thông tin hiển thị:
-- **Trạng thái:** Đang đào / Đang chờ / Đã dừng
-- **Countdown:** Thời gian đếm ngược đến lần nhận tiếp theo
-- **Lần cuối:** Thời gian nhận thưởng lần cuối
-- **Tổng nhận:** Số lần đã nhận thưởng
-
-### Điều khiển:
-- **Bắt đầu/Dừng:** Toggle trạng thái đào
-- **Cập nhật:** Refresh thông tin từ background
-- **Mở trang khoáng mạch:** Shortcut đến trang đào
-
-### Cài đặt:
-- **Khoảng thời gian:** Thay đổi interval (mặc định 15 phút)
-- **Tự động bắt đầu:** Auto-start khi vào trang
-- **Thông báo:** Bật/tắt notifications
-- **Âm thanh:** Sound alert khi nhận thưởng
-
-## 🔧 Cấu Hình
-
-### Cài đặt mặc định:
-```javascript
-{
-  interval: 15,        // Phút giữa các lần nhận thưởng
-  autoStart: true,     // Tự động bắt đầu khi vào trang
-  notifications: true, // Hiển thị thông báo
-  soundAlert: false    // Âm thanh cảnh báo
-}
+[HH3D Extension] Content script loaded on: [URL]
+[HH3D Extension] URL matches! Starting auto clicker...
+[HH3D Extension] Modal found with display style: block
+[HH3D Extension] Found reload button: [element]
+[HH3D Extension] Clicked reload button! Waiting 3 seconds...
+[HH3D Extension] Found exact claim reward button: [element]
+[HH3D Extension] Clicked claim reward button successfully!
+[HH3D Extension] Success sound played
 ```
 
-### Tùy chỉnh interval:
-- Có thể thay đổi từ 1-60 phút
-- Khuyến nghị giữ 15 phút (theo game rule)
-- Cài đặt sẽ được lưu tự động
+## ⚙️ Cấu hình chi tiết
 
-## 🔍 Badge Status
+### Target URL
+- Chỉ cần nhập domain hoặc một phần URL
+- Ví dụ: `hh3d.com`, `game.example.com`, hoặc `localhost:3000`
+- Extension sẽ kiểm tra URL hiện tại có chứa chuỗi này không
 
-| Badge | Màu | Ý nghĩa |
-|-------|-----|---------|
-| `ON` | 🟢 Xanh | Đang thu thập thưởng |
-| `WAIT` | 🟡 Cam | Đang chờ đến giờ nhận |
-| `OFF` | 🔴 Đỏ | Extension tắt hoặc lỗi |
-| *(trống)* | ⚪ Xám | Không ở trang khoáng mạch |
+### Elements được tìm
+1. **Modal:** `#user-modal` với `style="display: block;"`
+2. **Reload button:** `.reload-btn`, `#reload-btn`, hoặc button có `onclick*="reload"`
+3. **Claim button:** `button.claim-reward[data-mine-id="68"][data-user-id="125020"]`
 
-## 🚨 Xử Lý Lỗi
+## 🔧 Troubleshooting
 
-### Extension tự động xử lý:
-- **Tab đóng:** Chờ tab mở lại
-- **Mạng lỗi:** Retry với exponential backoff  
-- **Không tìm thấy nút:** Re-scan DOM và fallback selectors
-- **Browser restart:** Restore state từ storage
+### Extension không hoạt động:
+1. Kiểm tra URL đã được cấu hình đúng chưa
+2. Kiểm tra extension có được bật không
+3. Reload trang web
+4. Xem logs trong popup và console
 
-### Lỗi countdown hoàn thành nhưng không click:
-1. **Kiểm tra console:**
-   ```javascript
-   // Mở F12 → Console, chạy lệnh:
-   debugTriggerAlarm()
-   ```
+### Không tìm thấy elements:
+1. Kiểm tra DOM của trang web có đúng cấu trúc không
+2. Có thể các element được load bằng JavaScript muộn
+3. Xem logs để biết lý do cụ thể
 
-2. **Test manual các component:**
-   ```javascript
-   // Test tìm button refresh:
-   testRefreshButton()
-   
-   // Test tìm reward button:
-   testFindRewardButton()
-   
-   // Test toàn bộ flow:
-   testRewardCollection()
-   
-   // Kiểm tra extension state:
-   debugExtensionState()
-   ```
+### Permission errors:
+1. Đảm bảo extension có đủ permissions trong manifest
+2. Reload extension trong `chrome://extensions/`
 
-3. **Force trigger reward collection:**
-   ```javascript
-   // Force trigger từ background:
-   chrome.runtime.sendMessage({action: 'debug_trigger_reward'})
-   ```
+## 🎵 Âm thanh
 
-### Xử lý thủ công:
-1. **Click "Cập nhật"** trong popup
-2. **Refresh trang** khoáng mạch  
-3. **Restart extension** (disable/enable)
-4. **Check Console** để debug (F12)
-5. **Manual test** bằng debug commands ở trên
+Extension phát âm thanh `khoangmach.mp3` khi thành công. Nếu không nghe được:
+1. Kiểm tra file âm thanh có tồn tại không
+2. Kiểm tra Chrome có bật âm thanh không
+3. Xem console có lỗi về audio không
 
-## 🛡️ Bảo Mật & Quyền Riêng Tư
+## 📝 Lưu ý
 
-### Permissions cần thiết:
-- `storage` - Lưu settings và state
-- `alarms` - Tạo countdown timer
-- `activeTab` - Tương tác với tab hiện tại
-- `scripting` - Inject content script
-- `notifications` - Hiển thị thông báo
+- Extension **chỉ hoạt động trên profile được cài đặt**
+- Mỗi profile có cấu hình và storage **độc lập**
+- Extension chỉ hoạt động trên tab active có URL khớp
+- Interval kiểm tra: 5 phút (300 giây)
+- Thời gian đợi sau khi nhấn reload: 3 giây
+- Extension tuân thủ Chrome Extension Manifest V3
 
-### Dữ liệu được lưu:
-- Settings cá nhân (local storage)
-- Thống kê nhận thưởng (local storage)
-- **KHÔNG** lưu thông tin đăng nhập
-- **KHÔNG** gửi dữ liệu ra ngoài
+## 👤 Profile Management
 
-## 🐛 Báo Lỗi & Góp Ý
+- Extension tự động tạo **Profile ID duy nhất** cho mỗi profile
+- Hiển thị Profile ID trong popup để dễ nhận biết
+- Cấu hình URL và settings **không chia sẻ** giữa các profile
+- Muốn sử dụng trên profile khác → cần cài đặt và cấu hình riêng
 
-### Cách báo lỗi:
-1. Mở Chrome DevTools (F12)
-2. Tab Console và tìm lỗi có prefix `🏔️`
-3. Screenshot popup interface  
-4. Ghi rõ bước tái hiện lỗi
+## 🐛 Báo lỗi
 
-### Thông tin cần cung cấp:
-- Chrome version
-- Extension version  
-- URL trang khoáng mạch
-- Console logs
-- Screenshots
+Nếu gặp lỗi, hãy:
+1. Mở DevTools (F12)
+2. Kiểm tra Console có lỗi gì
+3. Kiểm tra logs trong popup
+4. Chụp ảnh màn hình và gửi kèm logs
 
-## 📋 Changelog
+## 📄 License
 
-### v1.0.0 (Initial Release)
-- ✅ Auto reward collection every 15 minutes
-- ✅ Background operation support
-- ✅ Persistent state management  
-- ✅ Popup UI with countdown
-- ✅ Settings panel
-- ✅ Error recovery system
-- ✅ Notification system
-
-## 🔮 Roadmap
-
-### v1.1.0 (Sắp có)
-- [ ] Multiple character support
-- [ ] Statistics dashboard
-- [ ] Export/import settings
-- [ ] Advanced scheduling
-
-### v1.2.0 (Tương lai)
-- [ ] Machine learning optimization
-- [ ] Remote configuration
-- [ ] Multi-server support
-- [ ] Integration with other HH3D features
-
-## 📞 Hỗ Trợ
-
-- **Documentation:** Xem file này và comments trong code
-- **Issues:** Tạo issue trên GitHub repository
-- **Discussion:** Discord community (sắp có)
-
-## � Changelog
-
-### v1.0.1 - Latest
-- ✅ **[FIX]** Sửa lỗi "Could not establish connection" 
-- ✅ **[FEATURE]** Thêm bước click button "Làm mới" trước khi nhận thưởng
-- ✅ **[IMPROVEMENT]** Cải thiện error handling và connection stability
-- ✅ **[IMPROVEMENT]** Thêm auto content script injection
-- ✅ **[IMPROVEMENT]** Enhanced tab verification và retry mechanisms
-- ✅ **[DEBUG]** Thêm debug functions: `testRefreshButton()`
-
-### v1.0.0 - Initial Release
-- ✅ Tự động nhận thưởng khoáng mạch mỗi 15 phút
-- ✅ Persistent state và smart recovery
-- ✅ Notification system
-- ✅ Popup UI
-
-## �📄 License
-
-MIT License - Xem file LICENSE để biết chi tiết.
-
----
-
-**🏔️ HH3D Khoáng Mạch Auto Extension v1.0.1**  
-*Tự động hóa việc đào khoáng một cách thông minh và hiệu quả*
+MIT License - Sử dụng tự do cho mục đích cá nhân và thương mại.

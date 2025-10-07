@@ -1,33 +1,40 @@
 {
   "manifest_version": 3,
-  "name": "PHÚC LỢI ĐƯỜNG",
+  "name": "HH3D Auto Chest Opener",
   "version": "1.0",
-  "description": "Extension tự động Phúc Lợi Đường",
-  "permissions": ["activeTab", "scripting", "tabs", "storage", "alarms"],
-  "host_permissions": ["https://hoathinh3d.mx/*", "file:///*"],
+  "description": "Tự động mở rương trong game HH3D",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://hoathinh3d.mx/*", "file:///*"],
-      "js": ["config.js", "content.js"],
-      "run_at": "document_idle"
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_end"
     }
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "PHÚC LỢI ĐƯỜNG"
+    "default_title": "HH3D Auto Chest Opener",
+    "default_icon": {
+      "16": "images/icon16.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+    }
   },
   "icons": {
     "16": "images/icon16.png",
     "48": "images/icon48.png",
     "128": "images/icon128.png"
-  },
-  "web_accessible_resources": [
-    {
-      "resources": ["templates/*.html"],
-      "matches": ["<all_urls>"]
-    }
-  ]
+  }
 }

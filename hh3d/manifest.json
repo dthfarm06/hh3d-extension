@@ -25,20 +25,20 @@
     "activeTab"
   ],
   
-  "host_permissions": ["https://hoathinh3d.mx/*"],
+  "host_permissions": ["https://hoathinh3d.gg/*"],
 
   "content_scripts": [
     {
       "matches": [
-        "https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon*",
-        "https://hoathinh3d.mx/diem-danh*"
+        "https://hoathinh3d.gg/danh-sach-thanh-vien-tong-mon*",
+        "https://hoathinh3d.gg/diem-danh*"
       ],
       "js": ["content-tele-diemdanh.js"],
       "run_at": "document_idle"
     },
     {
       "matches": [
-        "https://hoathinh3d.mx/van-dap-tong-mon*"
+        "https://hoathinh3d.gg/van-dap-tong-mon*"
       ],
       "js": ["content-vandap.js"],
       "run_at": "document_idle"

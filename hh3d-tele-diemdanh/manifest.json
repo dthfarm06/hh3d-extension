@@ -14,13 +14,13 @@
   },
 
   "permissions": ["tabs", "scripting", "webNavigation", "storage"],
-  "host_permissions": ["https://hoathinh3d.mx/*"],
+  "host_permissions": ["https://hoathinh3d.gg/*"],
 
   "content_scripts": [
     {
       "matches": [
-        "https://hoathinh3d.mx/danh-sach-thanh-vien-tong-mon*",
-        "https://hoathinh3d.mx/diem-danh*"
+        "https://hoathinh3d.gg/danh-sach-thanh-vien-tong-mon*",
+        "https://hoathinh3d.gg/diem-danh*"
       ],
       "js": ["src/content.js"],
       "run_at": "document_idle"

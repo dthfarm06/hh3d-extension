@@ -8,8 +8,8 @@ async function load() {
     const pairs = Array.isArray(data.urlPairs) && data.urlPairs.length
         ? data.urlPairs
         : [
-            { openUrl: "https://hoathinh3d.mx/phuc-loi-duong", replaceUrl: "https://hoathinh3d.mx/hoang-vuc?t=b3ddd" },
-            { openUrl: "https://hoathinh3d.mx/tien-duyen?t=a3dd1", replaceUrl: "https://hoathinh3d.mx/do-thach-hh3d?t=e39b9" }
+            { openUrl: "https://hoathinh3d.gg/phuc-loi-duong", replaceUrl: "https://hoathinh3d.gg/hoang-vuc?t=b3ddd" },
+            { openUrl: "https://hoathinh3d.gg/tien-duyen?t=a3dd1", replaceUrl: "https://hoathinh3d.gg/do-thach-hh3d?t=e39b9" }
         ];
 
     $("delayMinutes").value = delayMinutes;
@@ -51,8 +51,8 @@ async function resetDefaults() {
         openDwellMs: 60000,
         replaceDwellMs: 10000,
         urlPairs: [
-            { openUrl: "https://hoathinh3d.mx/phuc-loi-duong", replaceUrl: "https://hoathinh3d.mx/hoang-vuc?t=b3ddd" },
-            { openUrl: "https://hoathinh3d.mx/tien-duyen?t=a3dd1", replaceUrl: "https://hoathinh3d.mx/do-thach-hh3d?t=e39b9" }
+            { openUrl: "https://hoathinh3d.gg/phuc-loi-duong", replaceUrl: "https://hoathinh3d.gg/hoang-vuc?t=b3ddd" },
+            { openUrl: "https://hoathinh3d.gg/tien-duyen?t=a3dd1", replaceUrl: "https://hoathinh3d.gg/do-thach-hh3d?t=e39b9" }
         ]
     });
     await load();

@@ -51,7 +51,7 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         const url = request.url;
         const tabId = await getActiveTabId();
         await chrome.tabs.update(tabId, { url }); // mở URL trong tab hiện tại
-        await waitForTabCompleted(tabId, "https://hoathinh3d.mx/diem-danh", 30000);
+        await waitForTabCompleted(tabId, "https://hoathinh3d.gg/diem-danh", 30000);
 
         const res = await chrome.tabs.sendMessage(tabId, { action: "clickCheckInButton" });
         lastClickedStatus = res?.status || "unknown";

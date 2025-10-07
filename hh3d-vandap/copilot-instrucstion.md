@@ -2,7 +2,7 @@
 
 This document tells GitHub Copilot **how to assist and extend** this extension safely and consistently.
 
-> Context: A Chrome **Manifest V3** extension that auto-detects quiz questions on `hoathinh3d.mx/van-dap-tong-mon`, finds answers from a local DB (in `content.js`), and (optionally) auto-clicks the correct option. The UI is a popup (MV3 action). There is a background service worker that tries to open the popup automatically on the đúng page.
+> Context: A Chrome **Manifest V3** extension that auto-detects quiz questions on `hoathinh3d.gg/van-dap-tong-mon`, finds answers from a local DB (in `content.js`), and (optionally) auto-clicks the correct option. The UI is a popup (MV3 action). There is a background service worker that tries to open the popup automatically on the đúng page.
 
 ---
 

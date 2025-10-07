@@ -41,7 +41,7 @@ Extension Chrome Manifest V3 tự động hỗ trợ giải vấn đáp trên tr
 ### 2. Cách sử dụng
 
 #### 🌐 **Production Mode**
-1. Vào trang: `https://hoathinh3d.mx/van-dap-tong-mon?t=xxxxx`
+1. Vào trang: `https://hoathinh3d.gg/van-dap-tong-mon?t=xxxxx`
 2. Popup sẽ **tự động hiện** khi vào trang
 3. Nhấn nút **"BẮT ĐẦU VẤN ĐÁP"** trên website
 4. Extension sẽ tự động:
@@ -118,7 +118,7 @@ hh3d-vandap/
 ### 🔍 **Detection Logic**
 
 1. **URL Detection**: 
-   - PROD: `hoathinh3d.mx/van-dap-tong-mon*`
+   - PROD: `hoathinh3d.gg/van-dap-tong-mon*`
    - TEST: `*mock-vandap.html*`
 
 2. **Question Detection**:
@@ -198,7 +198,7 @@ Extension có sẵn **203 câu hỏi và đáp án** về:
 
 ## ⚠️ Lưu ý
 
-- Extension chỉ hoạt động trên domain `hoathinh3d.mx`
+- Extension chỉ hoạt động trên domain `hoathinh3d.gg`
 - Cần bật Developer Mode để load extension
 - Test kỹ trước khi sử dụng thực tế
 - Không abuse, chỉ dùng để học tập

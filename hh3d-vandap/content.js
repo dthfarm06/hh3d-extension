@@ -9,7 +9,7 @@ class VanDapHelper {
         this.questionCount = 0;
         this.maxQuestions = 5;
         this.observer = null;
-        this.autoMode = false; // Chế độ tự động hoàn toàn
+        this.autoMode = true; // Chế độ tự động hoàn toàn - MẶC ĐỊNH BẬT
         this.autoClickDelay = 1000; // Delay trước khi click (ms)
         this.nextQuestionDelay = 1000; // Delay chờ câu hỏi tiếp theo sau khi click (ms) - UPDATED: giảm xuống 1s
         this.lastQuestionTime = 0; // Thời gian câu hỏi cuối
@@ -19,6 +19,7 @@ class VanDapHelper {
         this.isProcessing = false; // Flag để tránh xử lý đồng thời - ADDED
         
         this.log('info', `Initialized in ${this.isTestMode ? 'TEST' : 'PROD'} mode`);
+        this.log('info', `Auto mode mặc định: ${this.autoMode ? 'BẬT' : 'TẮT'}`);
         this.log('info', `URL: ${window.location.href}`);
         
         this.init();
@@ -78,8 +79,8 @@ class VanDapHelper {
         } else {
             // Kiểm tra nhiều pattern URL khác nhau
             const vanDapPatterns = [
-                'hoathinh3d.mx/van-dap-tong-mon',
-                'hoathinh3d.mx/van-dap',
+                'hoathinh3d.gg/van-dap-tong-mon',
+                'hoathinh3d.gg/van-dap',
                 '/van-dap-tong-mon',
                 '/van-dap'
             ];
@@ -169,7 +170,7 @@ class VanDapHelper {
      */
     cleanup() {
         this.isActive = false;
-        this.autoMode = false;
+        this.autoMode = true; // Giữ auto mode bật sau cleanup
         this.autoClick = false;
         this.currentQuestion = null;
         this.currentAnswer = null;
@@ -195,6 +196,7 @@ class VanDapHelper {
     // Thiết lập chính
     setup() {
         console.log('[VanDap Helper] Setting up...');
+        this.log('info', `🚀 Chế độ tự động hiện tại: ${this.autoMode ? 'BẬT' : 'TẮT'}`);
         
         // Đánh dấu đã active
         this.isActive = true;
@@ -207,6 +209,9 @@ class VanDapHelper {
         
         // Kiểm tra câu hỏi ban đầu với delay lớn hơn để DOM load xong
         setTimeout(() => {
+            if (this.autoMode) {
+                this.log('info', '🔥 Auto mode đã sẵn sàng! Extension sẽ tự động trả lời câu hỏi.');
+            }
             this.checkForNewQuestion();
         }, 2000);
     }
@@ -262,7 +267,7 @@ class VanDapHelper {
         let questionText = null;
         let foundElement = null;
         
-        console.log('[VanDap Helper] Detecting question...');
+        this.log('info', 'Detecting question...');
         
         if (this.isTestMode) {
             // Test mode selectors
@@ -273,8 +278,10 @@ class VanDapHelper {
                 if (element && element.textContent.trim()) {
                     questionText = element.textContent.trim();
                     foundElement = element;
-                    console.log(`[VanDap Helper] Found question with selector "${selector}":`, questionText);
+                    this.log('info', `Found question with selector "${selector}": "${questionText}"`);
                     break;
+                } else {
+                    this.log('warn', `No element found with selector "${selector}"`);
                 }
             }
         } else {
@@ -306,12 +313,29 @@ class VanDapHelper {
                     
                     for (let element of elements) {
                         const text = element.textContent.trim();
-                        // Kiểm tra text có chứa dấu ? và đủ dài để là câu hỏi
-                        if (text && text.includes('?') && text.length > 10 && text.length < 500) {
+                        
+                        // Ưu tiên selector #question (chính xác nhất)
+                        if (selector === '#question' && text && text.length > 5) {
                             questionText = text;
                             foundElement = element;
-                            console.log(`[VanDap Helper] Found question with selector "${selector}":`, questionText);
+                            this.log('info', `Found question with primary selector "${selector}": "${questionText}"`);
                             break;
+                        }
+                        
+                        // Cho các selector khác, kiểm tra text có chứa dấu ? HOẶC đủ dài và có vẻ như câu hỏi
+                        if (text && text.length > 10 && text.length < 500) {
+                            const hasQuestionMark = text.includes('?');
+                            const looksLikeQuestion = text.includes('ai') || text.includes('gì') || text.includes('như thế nào') ||
+                                                    text.includes('bao nhiêu') || text.includes('ở đâu') || text.includes('khi nào') ||
+                                                    text.includes('tại sao') || text.includes('có phải') || text.includes('trong phim') ||
+                                                    text.includes('của') || text.includes('là');
+                            
+                            if (hasQuestionMark || looksLikeQuestion) {
+                                questionText = text;
+                                foundElement = element;
+                                this.log('info', `Found question with selector "${selector}": "${questionText}"`);
+                                break;
+                            }
                         }
                     }
                     
@@ -322,15 +346,37 @@ class VanDapHelper {
             }
         }
         
-        // Debug: Log tất cả elements có chứa dấu ?
+        // Debug: Log tất cả elements có chứa dấu ? hoặc có vẻ như câu hỏi
         if (!questionText) {
             console.log('[VanDap Helper] No question found, debugging...');
+            
+            // Kiểm tra element #question trước
+            const questionElement = document.querySelector('#question');
+            if (questionElement) {
+                console.log('[VanDap Helper] Found #question element:', {
+                    text: questionElement.textContent.trim(),
+                    display: getComputedStyle(questionElement).display,
+                    visibility: getComputedStyle(questionElement).visibility
+                });
+            } else {
+                console.log('[VanDap Helper] No #question element found');
+            }
+            
+            // Log các elements có chứa từ khóa câu hỏi
             const allElements = document.querySelectorAll('*');
-            const elementsWithQuestion = Array.from(allElements)
-                .filter(el => el.textContent.includes('?') && el.textContent.trim().length > 5)
+            const questionLikeElements = Array.from(allElements)
+                .filter(el => {
+                    const text = el.textContent.trim();
+                    return text.length > 10 && (
+                        text.includes('?') || 
+                        text.includes('ai') || text.includes('gì') || 
+                        text.includes('trong phim') || text.includes('của') ||
+                        text.includes('Lý Trường Thọ') || text.includes('Sư Phụ')
+                    );
+                })
                 .slice(0, 10); // Chỉ log 10 elements đầu
                 
-            console.log('[VanDap Helper] Elements containing "?":', elementsWithQuestion.map(el => ({
+            console.log('[VanDap Helper] Question-like elements:', questionLikeElements.map(el => ({
                 tag: el.tagName,
                 class: el.className,
                 id: el.id,
@@ -345,21 +391,32 @@ class VanDapHelper {
     findAnswer(question) {
         if (!question) return null;
         
-        // Làm sạch text để so sánh tốt hơn
-        const cleanQuestion = question.replace(/\s+/g, ' ').trim();
+        // Làm sạch text để so sánh tốt hơn (bao gồm cả normalize case)
+        const cleanQuestion = question.replace(/\s+/g, ' ').trim().toLowerCase();
+        this.log('info', `Searching for question: "${question}" -> cleaned: "${cleanQuestion}"`);
         
-        // Tìm exact match trước
+        // Tìm exact match trước (case-insensitive)
         let foundItem = questionData.find(item => 
-            item.cau_hoi.replace(/\s+/g, ' ').trim() === cleanQuestion
+            item.cau_hoi.replace(/\s+/g, ' ').trim().toLowerCase() === cleanQuestion
         );
         
-        // Nếu không tìm thấy exact match, tìm partial match
-        if (!foundItem) {
+        if (foundItem) {
+            this.log('info', `Found exact match: "${foundItem.cau_hoi}" -> "${foundItem.dap_an}"`);
+        } else {
+            this.log('warn', `No exact match found for: "${cleanQuestion}"`);
+            
+            // Nếu không tìm thấy exact match, tìm partial match (case-insensitive)
             foundItem = questionData.find(item => {
-                const cleanDbQuestion = item.cau_hoi.replace(/\s+/g, ' ').trim();
+                const cleanDbQuestion = item.cau_hoi.replace(/\s+/g, ' ').trim().toLowerCase();
                 return cleanDbQuestion.includes(cleanQuestion) || 
                        cleanQuestion.includes(cleanDbQuestion);
             });
+            
+            if (foundItem) {
+                this.log('info', `Found partial match: "${foundItem.cau_hoi}" -> "${foundItem.dap_an}"`);
+            } else {
+                this.log('error', `No match found for question: "${question}"`);
+            }
         }
         
         return foundItem;
@@ -468,6 +525,29 @@ class VanDapHelper {
         return options;
     }
 
+    /**
+     * Đếm số câu hỏi đã hoàn thành bằng cách đếm progress circles có class "correct"
+     * @returns {number} Số câu hỏi đã hoàn thành
+     */
+    getCompletedQuestionCount() {
+        try {
+            const progressDiv = document.getElementById('progress');
+            if (!progressDiv) {
+                this.log('warn', 'Progress div not found, using internal counter');
+                return this.questionCount;
+            }
+
+            const correctCircles = progressDiv.querySelectorAll('.progress-circle.correct');
+            const count = correctCircles.length;
+            
+            this.log('info', `Found ${count} completed questions from progress circles`);
+            return count;
+        } catch (error) {
+            this.log('error', 'Error counting completed questions:', error);
+            return this.questionCount; // Fallback to internal counter
+        }
+    }
+
     // Tự động click đáp án
     autoClickAnswer(answer) {
         if (!answer || (!this.autoClick && !this.autoMode)) return false;
@@ -560,13 +640,6 @@ class VanDapHelper {
      * Kiểm tra câu hỏi mới với logic tránh duplicate và limit 5 câu
      */
     checkForNewQuestion() {
-        // Kiểm tra xem đã đủ 5 câu hỏi chưa
-        if (this.questionCount >= this.maxQuestions) {
-            this.log('info', `Đã hoàn thành ${this.maxQuestions} câu hỏi. Dừng auto mode.`);
-            this.stopAutoMode();
-            return;
-        }
-
         // Kiểm tra xem đang xử lý câu hỏi không
         if (this.isProcessing) {
             return;
@@ -599,6 +672,15 @@ class VanDapHelper {
         // Cập nhật thông tin câu hỏi
         this.currentQuestion = currentQuestion;
         this.questionCount++;
+        
+        // Đồng bộ với progress circles để đảm bảo độ chính xác
+        const actualCount = this.getCompletedQuestionCount();
+        if (actualCount !== this.questionCount - 1) { // -1 vì câu hiện tại chưa hoàn thành
+            this.log('warn', `Question count mismatch: internal=${this.questionCount}, actual=${actualCount}. Syncing...`);
+            this.questionCount = actualCount + 1; // +1 vì đang xử lý câu mới
+        }
+        
+        this.log('info', `Question count increased to: ${this.questionCount}/${this.maxQuestions}`);
         this.lastQuestionTime = Date.now();
         
         // Thêm vào set câu hỏi đã xử lý
@@ -627,7 +709,7 @@ class VanDapHelper {
                         
                         // Nếu đã đủ 5 câu thì dừng
                         if (this.questionCount >= this.maxQuestions) {
-                            this.log('info', 'Quiz completed! Stopping auto mode.');
+                            this.log('info', `Quiz completed! Question count: ${this.questionCount}/${this.maxQuestions}. Stopping auto mode.`);
                             this.stopAutoMode();
                         }
                     }, this.nextQuestionDelay); // 1s delay
@@ -685,11 +767,14 @@ class VanDapHelper {
 
     // Gửi update lên popup
     sendUpdateToPopup() {
+        // Sử dụng count thực tế từ progress circles
+        const actualCount = this.getCompletedQuestionCount();
+        
         const data = {
             action: 'questionUpdate',
             question: this.currentQuestion,
             answer: this.currentAnswer,
-            questionCount: this.questionCount,
+            questionCount: actualCount,
             maxQuestions: this.maxQuestions,
             isVanDapPage: this.isVanDapPage(),
             availableOptions: this.getAvailableOptions().map(o => o.text)
@@ -709,9 +794,10 @@ class VanDapHelper {
      */
     setAutoMode(enabled) {
         this.autoMode = enabled;
-        this.log('info', 'Auto mode:', enabled ? 'ENABLED' : 'DISABLED');
+        this.log('info', `🚀 Chế độ tự động hoàn toàn: ${enabled ? 'BẬT' : 'TẮT'}`);
         
         if (enabled) {
+            this.log('info', '🎯 Extension sẽ tự động tìm đáp án, click và chuyển câu hỏi tiếp theo');
             // Reset trạng thái để bắt đầu fresh
             this.isProcessing = false;
             
@@ -748,8 +834,11 @@ class VanDapHelper {
     restartQuiz() {
         this.log('info', 'Restarting quiz - clearing all memory...');
         
+        // Đồng bộ với progress circles để đảm bảo độ chính xác
+        const actualCount = this.getCompletedQuestionCount();
+        
         // Reset tất cả thông tin
-        this.questionCount = 0;
+        this.questionCount = actualCount; // Sử dụng count thực tế từ progress circles
         this.currentQuestion = null;
         this.currentAnswer = null;
         this.lastQuestionTime = 0;
@@ -758,7 +847,7 @@ class VanDapHelper {
         // IMPORTANT: Clear processed questions memory
         this.processedQuestions.clear();
         
-        this.log('info', 'Quiz restarted - memory cleared');
+        this.log('info', `Quiz restarted - memory cleared. Synced with ${actualCount} completed questions.`);
         
         // Gửi update lên popup
         this.sendUpdateToPopup();
@@ -773,11 +862,14 @@ class VanDapHelper {
 
     // Get current state
     getCurrentState() {
+        // Luôn đồng bộ với progress circles để đảm bảo độ chính xác
+        const actualCount = this.getCompletedQuestionCount();
+        
         return {
             isVanDapPage: this.isVanDapPage(),
             question: this.currentQuestion,
             answer: this.currentAnswer,
-            questionCount: this.questionCount,
+            questionCount: actualCount, // Sử dụng count từ progress circles
             maxQuestions: this.maxQuestions,
             autoMode: this.autoMode,
             availableOptions: this.getAvailableOptions().map(o => o.text),
@@ -829,6 +921,11 @@ class VanDapHelper {
 
 // Dữ liệu câu hỏi và đáp án (giữ nguyên từ file cũ)
 const questionData = [
+    {
+        "stt": 1,
+        "cau_hoi": "Hàn Lập trong Phàm Nhân Tu Tiên gia nhập môn phái nào đầu tiên ?",
+        "dap_an": "Thất Huyền Môn"
+    },
     {
         "stt": 2,
         "cau_hoi": "Ai là huynh đệ và cũng là người thầy mà Vương Lâm trong Tiên Nghịch kính trọng nhất ?",
@@ -981,7 +1078,7 @@ const questionData = [
     },
     {
         "stt": 32,
-        "cau_hoi": "Hàn Lập sở hữu những vật phẩm nào dưới đây ?",
+        "cau_hoi": "Hàn lập sở hữu những vật phẩm nào dưới đây ?",
         "dap_an": "Thanh Trúc Phong Vân Kiếm"
     },
     {
