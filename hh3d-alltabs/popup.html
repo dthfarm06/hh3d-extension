@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HH3D All Tabs Opener</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h2>HH3D All Tabs Opener</h2>
+        </div>
+        
+        <div class="form-section">
+            <label for="baseUrl">URL gốc:</label>
+            <input type="url" id="baseUrl" placeholder="https://hoathinh3d.gg" />
+            <button id="saveUrl" class="btn-secondary">Lưu URL</button>
+        </div>
+
+        <div class="current-url" id="currentUrlDisplay" style="display: none;">
+            <p><strong>URL hiện tại:</strong> <span id="currentUrl"></span></p>
+        </div>
+
+        <div class="paths-section">
+            <h3>Đường dẫn sẽ mở:</h3>
+            <div class="paths-list" id="pathsList">
+                <!-- Các đường dẫn sẽ được hiển thị ở đây -->
+            </div>
+            
+            <div class="add-path">
+                <input type="text" id="newPath" placeholder="Nhập đường dẫn mới (vd: khoang-mach)" />
+                <button id="addPath" class="btn-secondary">Thêm</button>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button id="openAllTabs" class="btn-primary">Mở tất cả tabs</button>
+            <button id="clearPaths" class="btn-danger">Xóa tất cả đường dẫn</button>
+        </div>
+
+        <div class="status" id="status"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

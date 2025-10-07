@@ -22,9 +22,9 @@ hh3d-hoangvuc/
 ├── popup.js            # Logic popup
 ├── styles.css          # CSS cho popup
 ├── icons/              # Icons (cần tạo thêm)
-│   ├── icon-16.png
-│   ├── icon-48.png
-│   └── icon-128.png
+│   ├── icon16.png
+│   ├── icon48.png
+│   └── icon128.png
 └── README.md           # File này
 ```
 
@@ -32,9 +32,9 @@ hh3d-hoangvuc/
 
 1. **Tạo icons** (hiện tại chưa có):
    - Tạo 3 file icon PNG trong thư mục `icons/`:
-     - `icon-16.png` (16x16 pixels)
-     - `icon-48.png` (48x48 pixels) 
-     - `icon-128.png` (128x128 pixels)
+     - `icon16.png` (16x16 pixels)
+     - `icon48.png` (48x48 pixels) 
+     - `icon128.png` (128x128 pixels)
    - Có thể dùng tool online như Canva hoặc Photoshop
    - Hoặc dùng emoji ⚔️ làm icon tạm
 
